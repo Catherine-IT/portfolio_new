@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ЗМІ1НИ: назву кейсу у вкладці -->
+  <title>Patient Onboarding Redesign — Kateryna</title>
+  <!-- Усі стилі в одному файлі — редагуй styles.css -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- КАСТОМНИЙ КУРСОР -->
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+
+  <!-- ==========================================
+       НАВІГАЦІЯ
+       ========================================== -->
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">K.</a>
+    <a href="index.html" class="nav-back">All Work</a>
+  </nav>
+
+  <!-- ==========================================
+       HERO КЕЙСУ
+       ==========================================-->
+  <header class="cs-hero">
+    <!-- ЗМІ1НИ: категорія / тип проекту -->
+    <span class="cs-overline">Health · Mobile App · 2024</span>
+
+    <h1 class="cs-title">
+      <!-- ЗМІ1НИ: назву кейсу (до 3 рядків) -->
+      <span class="ln"><span>Patient</span></span>
+      <span class="ln"><span>Onboarding</span></span>
+      <span class="ln"><span>Redesign</span></span>
+    </h1>
+
+    <!-- =============================================
+         BRIEF CARD — 30-секундний скан
+         Рекрутер читає це ПЕРШИМ. Заповни максимально.
+         ============================================= -->
+    <div class="brief-card rv">
+      <div class="brief-cell">
+        <div class="brief-label">My Role</div>
+        <!-- ЗМІ1НИ: свою роль -->
+        <div class="brief-value">Lead Product Designer</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Team</div>
+        <!-- ЗМІ1НИ: склад команди -->
+        <div class="brief-value">1 PM · 3 Eng<br>1 Researcher</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Timeline</div>
+        <!-- ЗМІ1НИ: тривалість -->
+        <div class="brief-value">14 weeks</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Key Outcome</div>
+        <!-- ЗМІ1НИ: найсильніший результат — 1 речення -->
+        <div class="brief-value">Onboarding completion</div>
+        <div class="brief-outcome">+38% after redesign — reducing drop-off at step 3 from 62% to 24%</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- COVER IMAGE -->
+  <div class="cs-cover">
+    <!-- ЗМІ1НИ: <img src="cover.jpg" alt=""> -->
+    <div class="cs-cover-ph">Головний скріншот / mockup проекту (16:7)</div>
+  </div>
+
+  <!-- ==========================================
+       ТІЛО КЕЙСУ
+       ========================================== -->
+  <div class="cs-body">
+
+    <!-- ==========================================
+         СЕКЦІЯ 1 — ПРОБЛЕМА
+         ========================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">The Problem</span>
+        <div class="cs-label-num">01</div>
+      </div>
+
+      <div class="cs-content">
+        <!-- ЗМІ1НИ: опис бізнес-проблеми -->
+        <h2 class="cs-h2 rv">A 62% drop-off was costing the product ~400 activations every month.</h2>
+
+        <p class="cs-p rv d1">
+          <!-- ЗМІ1НИ: контекст — що відбувалось у продукті на той момент -->
+          When I joined the project, the health platform had already been live for 8 months. The team noticed that the number of registered users was growing, but active users weren't keeping up. Something was breaking in the middle — between sign-up and first completed appointment.
+        </p>
+
+        <p class="cs-p rv d2">
+          <!-- ЗМІ1НИ: хто були юзери, що їм заважало -->
+          Users were primarily adults aged 35–60 with limited experience with digital health tools. Most of them accessed the app on mobile, and many had been referred by their doctor — meaning their intent to use the product was high, but their technical confidence was low.
+        </p>
+
+        <blockquote class="cs-pullquote rv d3">
+          <!-- ЗМІ1НИ: ключову цитату з інтерв'ю або даних -->
+          "I filled in all my information, and then I wasn't sure if it had worked. So I just gave up."
+          <br><span style="font-size:13px; font-weight:400; color:var(--muted); margin-top:8px; display:block;">— Participant, user interview</span>
+        </blockquote>
+
+        <p class="cs-p rv">
+          <!-- ЗМІ1НИ: чому це було критично зараз — терміновість -->
+          The business was preparing a Series A pitch. Activation rate was one of three core metrics investors would scrutinize. This made the redesign both a UX problem and a business-critical priority.
+        </p>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         СЕКЦІЯ 2 — МЕТА І KPI
+         ========================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Goals & KPIs</span>
+        <div class="cs-label-num">02</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">Defining what "done" looks like before opening Figma.</h2>
+
+        <p class="cs-p rv d1">
+          <!-- ЗМІ1НИ: як ви узгоджували цілі з командою -->
+          Before any sketching, I ran a goal alignment session with the PM and engineering lead to agree on success metrics upfront. This prevented the "design by opinion" trap later in the process.
+        </p>
+
+        <!-- KPI TABLE -->
+        <!-- ЗМІ1НИ: свої метрики — Primary / Secondary / Guardrail -->
+        <div class="kpi-grid rv d1">
+          <div class="kpi-cell">
+            <div class="kpi-type">Primary KPI</div>
+            <div class="kpi-metric">Onboarding completion rate</div>
+            <div class="kpi-desc">From 38% → target 65% within 60 days of launch</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-type">Secondary KPIs</div>
+            <div class="kpi-metric">Time-to-complete & Support tickets</div>
+            <div class="kpi-desc">Reduce avg. time by 30%; reduce onboarding-related tickets by 40%</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-type">Guardrail Metric</div>
+            <div class="kpi-metric">Data quality score</div>
+            <div class="kpi-desc">Simplifying the flow must NOT reduce the quality of collected health data</div>
+          </div>
+        </div>
+
+        <p class="cs-p rv d2" style="margin-top:24px;">
+          <!-- ЗМІ1НИ: пояснення чому guardrail важливий -->
+          The guardrail metric was critical — early proposals suggested removing several data collection steps entirely, which would have improved completion but compromised the clinical utility of the product. Defining this upfront avoided that mistake.
+        </p>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         СЕКЦІЯ 3 — ДОСЛІДЖЕННЯ
+         ========================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Research & Insights</span>
+        <div class="cs-label-num">03</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">What the data and users told us — and what surprised us.</h2>
+
+        <p class="cs-p rv d1">
+          <!-- ЗМІ1НИ: методи дослідження -->
+          I combined quantitative funnel analysis with 8 moderated usability sessions. I also audited the competitor landscape across 6 similar health apps to understand onboarding conventions. The mix of methods revealed different layers of the same problem.
+        </p>
+
+        <!-- INSIGHT CARDS -->
+        <!-- ЗМІ1НИ: свої ключові інсайти (3-5) -->
+        <div class="insight-list rv d2">
+          <div class="insight-item">
+            <span class="insight-num">01</span>
+            <div class="insight-text">
+              <strong>Step 3 (medical history form) had a 62% abandonment rate</strong>
+              Analytics showed users would start the form, pause for 2–4 minutes, then leave. The form was 18 fields on a single screen.
+              <div class="insight-so">We split the form into a progressive disclosure flow of 4–5 fields per step.</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">02</span>
+            <div class="insight-text">
+              <strong>Users didn't understand why they were asked for health data before seeing the product</strong>
+              6 out of 8 interview participants questioned the data request before they understood the value. Trust was broken before it was built.
+              <div class="insight-so">We redesigned the flow to show value first — one completed feature demo — before data collection.</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">03</span>
+            <div class="insight-text">
+              <strong>Progress was invisible — users didn't know how long onboarding would take</strong>
+              Without a progress indicator, users assumed the process was much longer than it was (avg. 3.5 min actual vs. "probably 15 min" estimated in interviews).
+              <div class="insight-so">Added a persistent step indicator showing "Step 2 of 5 — about 2 min left".</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">04</span>
+            <div class="insight-text">
+              <strong>Competitive analysis showed that the best-performing health apps onboard in under 4 steps</strong>
+              Our original flow had 9 screens before a user reached any product value.
+              <div class="insight-so">We restructured to a 5-screen core flow, deferring non-critical data to post-onboarding.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         СЕКЦІЯ 4 — СТРАТЕГІЯ ТА ПРОДУКТОВЕ МИСЛЕННЯ
+         Найважливіша секція для senior ролі
+         ========================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Strategy</span>
+        <div class="cs-label-num">04</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">The "why" behind the direction — and the trade-offs we made.</h2>
+
+        <p class="cs-p rv d1">
+          <!-- ЗМІ1НИ: які напрямки розглядали -->
+          Based on research, we identified three possible strategic directions. I facilitated a product review session where we scored each against our KPIs, engineering constraints, and the investor timeline.
+        </p>
+
+        <!-- OPTION CARDS — ЗМІ1НИ: свої варіанти і рішення -->
+        <div class="option-grid rv d2">
+          <div class="option-card">
+            <div class="option-tag">Option A</div>
+            <div class="option-title">Minimal Required Fields</div>
+            <div class="option-desc">Reduce to just name + email. Collect everything else post-activation. Fast to build, but risks data quality.</div>
+          </div>
+          <div class="option-card chosen">
+            <span class="chosen-badge">✓ Chosen</span>
+            <div class="option-tag">Option B</div>
+            <div class="option-title">Progressive Disclosure Flow</div>
+            <div class="option-desc">Restructure existing fields into a guided, step-by-step flow with value moments built in. Balances completion and data quality.</div>
+          </div>
+          <div class="option-card">
+            <div class="option-tag">Option C</div>
+            <div class="option-title">AI-Assisted Pre-fill</div>
+            <div class="option-desc">Let users import from existing health records. Best experience, but 3–4 months of engineering work. Out of sprint scope.</div>
+          </div>
+        </div>
+
+        <!-- Trade-off explanation — ЗМІ1НИ: поясни чому обрали саме це -->
+        <div class="tradeoff rv d3">
+          <strong>Why Option B</strong>
+          Option A would have improved completion but failed our guardrail metric — the clinical team confirmed they need the medical history data to provide meaningful health recommendations. Option C was the best experience but was 14 weeks of additional engineering for a feature that could ship in a future sprint. Option B hit all three KPIs within the existing sprint and preserved data quality.
+        </div>
+
+        <blockquote class="cs-pullquote rv">
+          <!-- ЗМІ1НИ: де були протиріччя між бізнесом і юзером -->
+          The hardest decision: the business wanted to collect insurance information during onboarding. Users consistently abandoned at that point in testing. We pushed to defer insurance to the user's profile page — and the PM agreed after seeing the data.
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         СЕКЦІЯ 5 — ІТЕРАЦІЇ
+         ========================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Iterations</span>
+        <div class="cs-label-num">05</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">How the design evolved through testing — and what we got wrong first.</h2>
+
+        <div class="iter-list">
+          <!-- ІТЕРАЦІЯ 1 -->
+          <!-- ЗМІ1НИ: опис першого раунду -->
+          <div class="iter-step rv">
+            <div>
+              <div class="iter-step-label">Round 1 · Low-fidelity</div>
+              <div class="iter-step-title">Concept sketches & paper prototype</div>
+              <p>Tested 3 structural concepts with 5 users using a paper prototype. The goal was to validate the information architecture — not the visual design.</p>
+              <div class="iter-change">
+                Insight: users still felt overwhelmed even with fewer fields — because each field had no context. We added a "why we ask this" tooltip for every medical field.
+              </div>
+            </div>
+            <div class="iter-img">
+              <!-- ЗМІ1НИ: <img src="iter-1.jpg" alt=""> -->
+              Wireframe / скетч раунду 1
+            </div>
+          </div>
+
+          <!-- ІТЕРАЦІЯ 2 -->
+          <div class="iter-step rv d1">
+            <div>
+              <div class="iter-step-label">Round 2 · Mid-fidelity</div>
+              <div class="iter-step-title">Clickable prototype in Figma</div>
+              <p>Tested the full 5-step flow with 6 users. Task: complete onboarding without any assistance. We measured completion, hesitation points, and verbal feedback.</p>
+              <div class="iter-change">
+                Finding: the "value moment" (showing a sample report) after step 2 significantly increased user confidence. 5/6 users continued without hesitation after seeing it.
+              </div>
+            </div>
+            <div class="iter-img">
+              <!-- ЗМІ1НИ: <img src="iter-2.jpg" alt=""> -->
+              Mid-fi прототип
+            </div>
+          </div>
+
+          <!-- ІТЕРАЦІЯ 3 -->
+          <div class="iter-step rv d2">
+            <div>
+              <div class="iter-step-label">Round 3 · High-fidelity</div>
+              <div class="iter-step-title">Final design system + accessibility pass</div>
+              <p>After engineering review, we discovered two fields required by regulations couldn't be deferred. We redesigned step 4 to include them with minimal friction — using pre-selected defaults where legally permitted.</p>
+              <div class="iter-change">
+                Accessibility: conducted WCAG 2.1 AA audit. Fixed contrast on 3 components and increased touch target sizes from 36px to 44px minimum — critical for our older user base.
+              </div>
+            </div>
+            <div class="iter-img">
+              <!-- ЗМІ1НИ: <img src="iter-3.jpg" alt=""> -->
+              Фінальний hi-fi
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         СЕКЦІЯ 6 — РІШЕННЯ
+         ========================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">The Solution</span>
+        <div class="cs-label-num">06</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">A 5-step guided flow that respects users' time and builds trust progressively.</h2>
+
+        <p class="cs-p rv d1">
+          <!-- ЗМІ1НИ: опис фінального рішення -->
+          The redesigned onboarding moves from a single overwhelming screen to a contextual, progressive flow. Each step has a clear title, a progress indicator, and a "why we ask" helper — reducing anxiety and building trust before we ask for sensitive medical data.
+        </p>
+
+        <!-- SCREENS — ЗМІ1НИ: скріншоти фінального дизайну -->
+        <p class="screen-note rv">Key screens</p>
+        <div class="solution-screens rv d1">
+          <div class="screen">
+            <!-- <img src="screen-welcome.jpg" alt="Welcome screen"> -->
+            <div class="screen-ph">Welcome screen<br>з value proposition</div>
+          </div>
+          <div class="screen">
+            <div class="screen-ph">Value moment —<br>sample report preview</div>
+          </div>
+          <div class="screen full-width">
+            <div class="screen-ph">Step 3 — Medical history (progressive disclosure) · Full-width mockup</div>
+          </div>
+          <div class="screen">
+            <div class="screen-ph">Progress indicator<br>component</div>
+          </div>
+          <div class="screen">
+            <div class="screen-ph">Completion screen —<br>next step CTA</div>
+          </div>
+        </div>
+
+        <!-- DESIGN DECISIONS — ЗМІ1НИ: ключові рішення -->
+        <div class="decision-box rv d2">
+          <span class="decision-tag">Design Decision</span>
+          <h4>Why progressive disclosure instead of a stepper</h4>
+          <p>A traditional stepper shows all steps upfront, which increased anxiety in testing ("I still have 7 more steps?!"). Progressive disclosure only shows the current step, reducing cognitive load while the persistent progress bar still communicates how much is left. Completion rate in testing improved from 54% (stepper) to 79% (progressive).</p>
+        </div>
+
+        <div class="decision-box rv d3">
+          <span class="decision-tag">Accessibility</span>
+          <h4>Designed for low digital literacy and older adults</h4>
+          <p>Font size minimum 16px. All touch targets ≥ 44px. Error messages explain what to do, not just what went wrong. Color contrast ratio ≥ 4.5:1 across all states. Tested with 2 participants over 55 with no prior health app experience.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         СЕКЦІЯ 7 — ВПЛИВ І РЕФЛЕКСІЯ
+         ========================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Impact</span>
+        <div class="cs-label-num">07</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">What happened after launch — and what I'd do differently.</h2>
+
+        <!-- IMPACT NUMBERS — ЗМІ1НИ: свої результати -->
+        <div class="impact-grid rv d1">
+          <div class="impact-cell">
+            <div class="impact-n" data-target="38" data-prefix="+">0</div>
+            <div class="impact-l">Increase in onboarding completion rate (38% → 76%)</div>
+            <div class="impact-note">Measured 60 days post-launch</div>
+          </div>
+          <div class="impact-cell">
+            <div class="impact-n" data-target="44" data-prefix="-">0</div>
+            <div class="impact-l">Reduction in onboarding-related support tickets</div>
+            <div class="impact-note">CS team confirmed within first month</div>
+          </div>
+          <div class="impact-cell">
+            <div class="impact-n" data-target="4" data-prefix="">0</div>
+            <div class="impact-l">Minutes avg. time to complete (down from 9.2 min)</div>
+            <div class="impact-note">Session recordings, n=120</div>
+          </div>
+        </div>
+
+        <p class="cs-p rv d2" style="margin-top:8px; font-size:13px; color:var(--muted);">
+          <!-- ЗМІ1НИ: якщо немає точних цифр — використай метрики-замінники або поясни контекст -->
+          Note: if exact metrics are under NDA, replace numbers with relative improvements or qualitative signals — see the Portfolio Strategy Guide for the Metrics Recovery Toolkit.
+        </p>
+
+        <!-- REFLECTIONS -->
+        <div class="reflection-list rv d3">
+          <div class="reflection-item">
+            <span class="reflection-icon">💡</span>
+            <div>
+              <!-- ЗМІ1НИ: що зробила б по-іншому -->
+              <h4>What I'd do differently</h4>
+              <p>I would have involved the clinical compliance team in week 1 instead of week 6. Their constraints around regulated fields caused a significant rework in round 3. Bringing them in earlier would have saved 2 weeks and reduced iteration scope.</p>
+            </div>
+          </div>
+          <div class="reflection-item">
+            <span class="reflection-icon">🏆</span>
+            <div>
+              <!-- ЗМІ1НИ: чим пишаєшся найбільше -->
+              <h4>What I'm most proud of</h4>
+              <p>Not the final UI — the data-informed argument I made to defer the insurance collection step. It went against the original product brief, and it required pushing back on a PM request with evidence from testing. That decision was the single biggest driver of the completion rate improvement.</p>
+            </div>
+          </div>
+          <div class="reflection-item">
+            <span class="reflection-icon">📚</span>
+            <div>
+              <!-- ЗМІ1НИ: що дізналась про себе як дизайнер -->
+              <h4>What I learned about myself as a designer</h4>
+              <p>I'm at my best when I'm defending decisions with data, not taste. This project reinforced that good design in healthcare isn't about creativity — it's about reducing doubt in moments of uncertainty.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .cs-body -->
+
+  <!-- ==========================================
+       НАСТУПНИЙ КЕЙС — посилання вниз сторінки
+       ЗМІ1НИ: назву наступного кейсу і href
+       ========================================== -->
+  <a href="case-study.html" class="next-case rv">
+    <div class="next-label">Next Case Study</div>
+    <div class="next-title">
+      <!-- ЗМІ1НИ: назву наступного проекту -->
+      Learning Platform<br>UX Overhaul
+    </div>
+    <div class="next-arrow">↗</div>
+  </a>
+
+  <!-- ==========================================
+       JAVASCRIPT
+       ========================================== -->
+  <script>
+    // ── CUSTOM CURSOR ────────────────────────────
+    const dot  = document.getElementById('cur-dot');
+    const ring = document.getElementById('cur-ring');
+    let rx=0, ry=0, mx=0, my=0;
+
+    document.addEventListener('mousemove', e => {
+      mx=e.clientX; my=e.clientY;
+      dot.style.left=mx+'px'; dot.style.top=my+'px';
+    });
+    (function loop(){
+      rx+=(mx-rx)*.11; ry+=(my-ry)*.11;
+      ring.style.left=rx+'px'; ring.style.top=ry+'px';
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a, .option-card, .card').forEach(el=>{
+      el.addEventListener('mouseenter',()=>document.body.classList.add('cur-hover'));
+      el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-hover'));
+    });
+
+    // ── NAV STUCK ────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll',()=>{
+      nav.classList.toggle('stuck', window.scrollY>60);
+    });
+
+    // ── SCROLL REVEAL ────────────────────────────
+    const ro = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold:.1 });
+    document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+    // ── IMPACT COUNTER ───────────────────────────
+    // Такий самий як в index.html — числа рахуються при скролі
+    const co = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting) return;
+        const el=e.target, end=+el.dataset.target, pre=el.dataset.prefix??'+';
+        let cur=0;
+        const step=end/(1400/16);
+        const t=setInterval(()=>{
+          cur+=step;
+          if(cur>=end){ cur=end; clearInterval(t); }
+          el.textContent=pre+Math.floor(cur)+(pre==='-'?'%':pre==='+'&&end>10?'%':'');
+        },16);
+        co.unobserve(el);
+      });
+    },{threshold:.5});
+    document.querySelectorAll('.impact-n').forEach(el=>co.observe(el));
+  </script>
+</body>
+</html>

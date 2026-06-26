@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ЗМІ1НИ: назву вкладки браузера -->
+  <title>Kateryna — Product Designer</title>
+  <!-- Усі стилі в одному файлі — редагуй styles.css -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ЛОАДЕР -->
+  <div id="loader">
+    <div class="loader-inner">
+      <!-- ЗМІ1НИ: текст лоадера -->
+      <span class="loader-word">Kateryna ✦</span>
+    </div>
+  </div>
+
+  <!-- КАСТОМНИЙ КУРСОР -->
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+
+  <!-- ===========================================
+       НАВІГАЦІЯ
+       ЗМІ1НИ: посилання і текст кнопки
+       =========================================== -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">K.</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+    <!-- ЗМІ1НИ: свій email -->
+    <a href="mailto:k.yefremeniuk@geniusee.com" class="nav-btn">Hire Me</a>
+  </nav>
+
+  <!-- ===========================================
+       HERO
+       =========================================== -->
+  <section class="hero">
+
+    <!-- ЗМІ1НИ: заміни на своє фото
+         Варіант з фото:
+         <img src="photo.jpg" alt="Kateryna" class="hero-photo">
+         Поки немає фото — залиши цей placeholder -->
+    <div class="hero-photo-box">
+      Твоє фото<br>тут
+    </div>
+
+    <div class="hero-title">
+      <!-- ЗМІ1НИ: тайтл якщо хочеш інший -->
+      <span class="ln"><span>Product</span></span>
+      <span class="ln"><span>Designer</span></span>
+    </div>
+
+    <!-- ЗМІ1НИ: свій короткий опис -->
+    <p class="hero-sub">
+      Hi, I'm Kateryna —<br>
+      designing meaningful<br>
+      Health & EdTech<br>
+      experiences.
+    </p>
+
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- ===========================================
+       MARQUEE — стрічка слів
+       Додавай або видаляй .mi елементи
+       =========================================== -->
+  <div class="marquee">
+    <div class="marquee-track" id="mtrack">
+      <span class="mi">Product Thinking</span>
+      <span class="mi">✦</span>
+      <span class="mi">Health & EdTech</span>
+      <span class="mi">✦</span>
+      <span class="mi">User Research</span>
+      <span class="mi">✦</span>
+      <span class="mi">Design Systems</span>
+      <span class="mi">✦</span>
+      <span class="mi">Accessibility</span>
+      <span class="mi">✦</span>
+      <span class="mi">Figma</span>
+      <span class="mi">✦</span>
+      <span class="mi">Prototyping</span>
+      <span class="mi">✦</span>
+      <span class="mi">Strategy</span>
+      <span class="mi">✦</span>
+      <!-- Дублікат для безшовного loop -->
+      <span class="mi">Product Thinking</span>
+      <span class="mi">✦</span>
+      <span class="mi">Health & EdTech</span>
+      <span class="mi">✦</span>
+      <span class="mi">User Research</span>
+      <span class="mi">✦</span>
+      <span class="mi">Design Systems</span>
+      <span class="mi">✦</span>
+      <span class="mi">Accessibility</span>
+      <span class="mi">✦</span>
+      <span class="mi">Figma</span>
+      <span class="mi">✦</span>
+      <span class="mi">Prototyping</span>
+      <span class="mi">✦</span>
+      <span class="mi">Strategy</span>
+      <span class="mi">✦</span>
+    </div>
+  </div>
+
+  <!-- ===========================================
+       ABOUT
+       =========================================== -->
+  <section class="sec" id="about">
+    <div class="sec-tag rv">About Me</div>
+    <!-- ЗМІ1НИ: свій заголовок секції About -->
+    <h2 class="sec-h rv d1">
+      Design has always been<br>more than a job — it's how I think.
+    </h2>
+
+    <div class="about-grid">
+      <div class="about-img rv d2">
+        <!-- ЗМІ1НИ: своє фото
+             <img src="about.jpg" alt="Kateryna"> -->
+        <div class="about-img-label">Фото з роботи<br>або кейсу</div>
+      </div>
+
+      <div class="stats">
+        <!-- ЗМІ1НИ: свої цифри і описи -->
+        <!-- data-target= кінцеве число; data-prefix= символ перед числом -->
+        <div class="stat rv d2">
+          <div class="stat-n" data-target="3" data-prefix="+">0</div>
+          <p class="stat-l">Years designing digital products in Health and EdTech</p>
+        </div>
+        <div class="stat rv d3">
+          <div class="stat-n" data-target="12" data-prefix="+">0</div>
+          <p class="stat-l">Projects shipped — from discovery to production-ready UI</p>
+        </div>
+        <div class="stat rv d4">
+          <div class="stat-n" data-target="5" data-prefix="">0</div>
+          <p class="stat-l">Industries explored: healthcare, education, SaaS, marketplace, fintech</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       WORK / CASE STUDIES
+       =========================================== -->
+  <section class="sec" id="work" style="border-top:1px solid var(--border)">
+    <div class="work-hdr">
+      <div>
+        <div class="sec-tag rv">Selected Work</div>
+        <!-- ЗМІ1НИ: заголовок секції Work -->
+        <h2 class="sec-h rv d1">A selection of<br>my best projects</h2>
+      </div>
+      <p class="work-hdr-note rv d2">
+        3 featured case studies — each covering research, strategy, and measurable impact.
+      </p>
+    </div>
+
+    <div class="bento">
+
+      <!-- =====================
+           КЕЙС #1
+           ЗМІ1НИ: тег, назву, href
+           ===================== -->
+      <a href="holders-case-study.html" class="card rv" style="text-decoration:none;color:inherit;display:block;">
+        <div class="card-thumb">
+          <!-- ЗМІ1НИ: <img src="holders-cover.jpg" alt="Holders"> -->
+          <div class="card-ph">Holders — темний mockup з телефонами</div>
+          <div class="card-ov"><span>View Case Study →</span></div>
+        </div>
+        <div class="card-info">
+          <span class="card-tag">Business Networking · Mobile & Web</span>
+          <div class="card-row">
+            <h3 class="card-title">Holders — Business Platform</h3>
+            <span class="card-arr">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- =====================
+           КЕЙС #2 (великий, правий)
+           ===================== -->
+      <div class="card rv d1">
+        <div class="card-thumb">
+          <div class="card-ph">Скріншот кейсу 2</div>
+          <div class="card-ov"><span>View Case Study →</span></div>
+        </div>
+        <div class="card-info">
+          <span class="card-tag">EdTech · Web Platform</span>
+          <div class="card-row">
+            <h3 class="card-title">Learning Platform UX Overhaul</h3>
+            <span class="card-arr">↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================
+           КЕЙС #3
+           ===================== -->
+      <div class="card rv d2">
+        <div class="card-thumb">
+          <div class="card-ph">Скріншот кейсу 3</div>
+          <div class="card-ov"><span>View Case Study →</span></div>
+        </div>
+        <div class="card-info">
+          <span class="card-tag">SaaS · Dashboard</span>
+          <div class="card-row">
+            <h3 class="card-title">Analytics Dashboard System</h3>
+            <span class="card-arr">↗</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===========================================
+       EXPERIENCE
+       ЗМІ1НИ: свої місця роботи
+       =========================================== -->
+  <section class="sec" id="experience" style="border-top:1px solid var(--border)">
+    <div class="sec-tag rv">Experience</div>
+    <h2 class="sec-h rv d1">A snapshot of<br>my creative journey</h2>
+
+    <div class="exp-list">
+      <!-- ЗМІ1НИ: роль, компанія, роки -->
+      <div class="exp-item rv">
+        <div>
+          <div class="exp-role">Junior UX Designer</div>
+          <div class="exp-co">Company Name · Designing user flows and wireframes for web products</div>
+        </div>
+        <div class="exp-yrs">2021 – 2022</div>
+      </div>
+      <div class="exp-item rv d1">
+        <div>
+          <div class="exp-role">Product Designer</div>
+          <div class="exp-co">Company Name · End-to-end product design for health-tech startup</div>
+        </div>
+        <div class="exp-yrs">2022 – 2023</div>
+      </div>
+      <div class="exp-item rv d2">
+        <div>
+          <div class="exp-role">Product Designer</div>
+          <div class="exp-co">Geniusee · Designing digital products for Health & EdTech clients</div>
+        </div>
+        <div class="exp-yrs">2023 – Now</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       TESTIMONIAL
+       ЗМІ1НИ: цитату, ім'я, посаду
+       =========================================== -->
+  <div class="testi">
+    <blockquote class="testi-q rv">
+      Kateryna has a rare ability to translate complex user needs into elegant, simple interfaces — while always keeping the business goal in sight.
+    </blockquote>
+    <div class="testi-author rv d1">
+      <div class="testi-av">
+        <!-- ЗМІ1НИ: <img src="avatar.jpg" alt=""> -->
+      </div>
+      <div>
+        <!-- ЗМІ1НИ: ім'я та посаду -->
+        <div class="testi-name">Name Surname</div>
+        <div class="testi-pos">Product Manager, Company Name</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================================
+       CTA + FOOTER
+       ЗМІ1НИ: заголовок, email, соцмережі
+       =========================================== -->
+  <section class="cta">
+    <!-- ЗМІ1НИ: заголовок -->
+    <h2 class="cta-h rv">
+      Let's work<br>together.
+    </h2>
+    <!-- ЗМІ1НИ: свій email -->
+    <a href="mailto:k.yefremeniuk@geniusee.com" class="cta-btn magnetic rv d1">
+      Say hello &nbsp;→
+    </a>
+
+    <div class="footer-bar">
+      <a href="#" class="footer-logo">K. Yefremeniuk</a>
+      <ul class="footer-nav">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+      </ul>
+      <div class="footer-soc">
+        <!-- ЗМІ1НИ: свої посилання на соцмережі -->
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        <a href="https://behance.net" target="_blank">Behance</a>
+        <a href="https://dribbble.com" target="_blank">Dribbble</a>
+      </div>
+      <p class="footer-copy">© 2024 Kateryna Yefremeniuk</p>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       JAVASCRIPT
+       Не змінюй якщо не знаєш JS
+       =========================================== -->
+  <script>
+    // ── LOADER ──────────────────────────────────
+    // Зникає через 1.3 сек після завантаження
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader').classList.add('gone'), 1300);
+    });
+
+    // ── CUSTOM CURSOR ────────────────────────────
+    const dot  = document.getElementById('cur-dot');
+    const ring = document.getElementById('cur-ring');
+    let rx = 0, ry = 0, mx = 0, my = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px';
+      dot.style.top  = my + 'px';
+    });
+
+    // Кільце слідує з відставанням (lag effect)
+    (function loop() {
+      rx += (mx - rx) * .11;
+      ry += (my - ry) * .11;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+
+    // Кільце збільшується при наведенні на інтерактивні елементи
+    document.querySelectorAll('a, button, .card, .exp-item').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cur-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cur-hover'));
+    });
+
+    // ── NAV SCROLL ───────────────────────────────
+    // Навігація стає "скляною" при прокрутці
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('stuck', window.scrollY > 60);
+    });
+
+    // ── SCROLL REVEAL ────────────────────────────
+    // Елементи з класом .rv з'являються коли входять у viewport
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: .12 });
+    document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+    // ── STAT COUNTER ─────────────────────────────
+    // Числа рахуються від 0 до data-target
+    // Щоб змінити число: знайди відповідний div.stat-n і зміни data-target
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el     = e.target;
+        const end    = +el.dataset.target;
+        const pre    = el.dataset.prefix ?? '+';
+        const dur    = 1400;
+        const step   = end / (dur / 16);
+        let cur = 0;
+        const t = setInterval(() => {
+          cur += step;
+          if (cur >= end) { cur = end; clearInterval(t); }
+          el.textContent = pre + Math.floor(cur);
+        }, 16);
+        co.unobserve(el);
+      });
+    }, { threshold: .5 });
+    document.querySelectorAll('.stat-n').forEach(el => co.observe(el));
+
+    // ── MAGNETIC BUTTON ──────────────────────────
+    // Кнопка з класом .magnetic "притягується" до курсора
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width  / 2;
+        const y = e.clientY - r.top  - r.height / 2;
+        btn.style.transform = `translate(${x*.28}px, ${y*.28}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+        btn.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1)';
+      });
+    });
+
+    // ── PARALLAX (hero photo) ─────────────────────
+    // Фото у hero рухається повільніше ніж скрол
+    const hph = document.querySelector('.hero-photo-box, .hero-photo');
+    if (hph) {
+      window.addEventListener('scroll', () => {
+        hph.style.transform = `translateY(${window.scrollY * .25}px)`;
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>

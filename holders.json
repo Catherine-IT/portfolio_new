@@ -1,0 +1,212 @@
+{
+  "slug": "holders",
+  "title": "Holders — Business Platform",
+  "title_lines": ["Holders", "Business", "Platform"],
+  "overline": "Business Networking · Mobile & Web · 2024",
+  "card_tag": "Business Networking · Mobile & Web",
+  "cover_image": "",
+
+  "role": "Product Designer (UI/UX)",
+  "team": "4 designers · Covent IT agency",
+  "timeline": "6 weeks",
+  "key_outcome": "End-to-end product design",
+  "outcome_detail": "Full mobile app + web admin panel — from user research to handoff-ready design system",
+
+  "problem_headline": "Ukrainian entrepreneurs had no dedicated space to connect, invest, and grow together.",
+  "problem_p1": "Business networking in Ukraine was fragmented across LinkedIn, Telegram groups, and offline events — none of which were built specifically for the Ukrainian market. Entrepreneurs who wanted to find investors, partners, or simply peers in their industry had no structured platform to do it.",
+  "problem_p2": "Holders was conceived as a business club application — a structured community for CEOs, business owners, and top managers to connect around shared interests, attend curated events, and explore investment opportunities. Our challenge was to design a product simple enough for average-tech-literate users, yet rich enough to replace the scattered tools they were already using.",
+  "problem_quote": "I would like to have a system to find business events and people by interest.",
+  "problem_quote_author": "Oleksandr Vynnyk, 33, CEO · User interview",
+  "problem_p3": "Existing networking apps suffered from three critical pain points — all of which we needed to solve before users would adopt Holders as their primary professional networking tool.",
+  "problems": [
+    {
+      "num": "P1",
+      "title": "Lack of simplicity",
+      "body": "Cluttered interfaces with too much information overwhelmed users and increased cognitive load.",
+      "solution": "Clean, minimalist design with intuitive navigation and organized content hierarchy."
+    },
+    {
+      "num": "P2",
+      "title": "Complicated functionality",
+      "body": "Networking apps contained too many parameters with no smart filtering, making it impossible to find the right people.",
+      "solution": "Intelligent filtering by industry, role, city, and investment interest — with suggested contacts."
+    },
+    {
+      "num": "P3",
+      "title": "Friction-heavy onboarding",
+      "body": "Complex registration flows with too many required fields caused significant drop-off before users experienced any product value.",
+      "solution": "Simplified onboarding with clear steps, social login, and progressive data collection."
+    }
+  ],
+
+  "goals_headline": "Designing a competitive product before the market window closed.",
+  "goals_body": "As this was a greenfield product, we defined success metrics before opening Figma. The business had a specific launch window tied to an event industry peak in Ukraine, which meant our 6-week timeline was non-negotiable.",
+  "kpis": [
+    {
+      "type": "Business Goal",
+      "metric": "Launch a competitive B2B networking product for the Ukrainian market",
+      "desc": "Differentiated by smart filtering, event integration, and a focus on investment connections"
+    },
+    {
+      "type": "Design Goal",
+      "metric": "Zero-to-connection in under 3 taps",
+      "desc": "From home screen to a relevant business contact or event — without needing to learn the app"
+    },
+    {
+      "type": "Guardrail Metric",
+      "metric": "Onboarding completion for avg. tech-literate users",
+      "desc": "Registration complexity must not exceed the technical comfort level of our target persona (CEO, avg. tech literacy)"
+    }
+  ],
+  "goals_note": "The guardrail was the most challenging to balance. Holders needed rich profile data (investments, competencies, company info) to power its matching algorithm — but collecting all of this upfront risked the onboarding abandonment we identified as one of the core problems. We resolved this by separating required fields from optional enrichment data, collecting the latter post-onboarding.",
+
+  "research_headline": "Who we were designing for — and what surprised us.",
+  "research_body": "We conducted competitive analysis across 6 business networking platforms, alongside user interviews with Ukrainian entrepreneurs to understand their real workflows. The research surfaced both expected and non-obvious insights that shaped critical design decisions.",
+  "persona_name": "Oleksandr Vynnyk",
+  "persona_role": "CEO · Primary Persona",
+  "persona_age": "33",
+  "persona_status": "Married",
+  "persona_location": "Kyiv, Ukraine",
+  "persona_tech": "Average",
+  "persona_traits": "Spender · Growth-focused",
+  "persona_quote": "I would like to have a system to find business events and people by interest.",
+  "persona_needs": "Convenient search for events based on his interests and professional field. Ability to find peers in the same industry to exchange experiences and explore partnerships.",
+  "persona_frustrations": "If event integration is broken or non-seamless, misses reminders and can't access content. Too many irrelevant notifications quickly become a reason to uninstall.",
+  "insights": [
+    {
+      "num": "01",
+      "title": "Existing platforms felt foreign — not built for the Ukrainian context",
+      "body": "LinkedIn is used passively; Telegram groups lack structure. Neither surfaces investment opportunities or local events in a discoverable way.",
+      "solution": "We designed Holders specifically around Ukrainian geography, industries, and event culture — not as a generic global network."
+    },
+    {
+      "num": "02",
+      "title": "Events were the primary entry point — not profile browsing",
+      "body": "Entrepreneurs said they first connect with people at events, then continue the relationship digitally. Events weren't a secondary feature — they were the core acquisition loop.",
+      "solution": "Events became a top-level navigation item, not buried. Premium event cards were designed to drive aspiration and urgency."
+    },
+    {
+      "num": "03",
+      "title": "\"Too many notifications\" was the top reason users left networking apps",
+      "body": "Users with high-volume notification apps reported turning off all notifications — killing re-engagement.",
+      "solution": "We designed a smart notification system with preference controls visible in onboarding, not buried in settings."
+    },
+    {
+      "num": "04",
+      "title": "Trust signals matter more than feature richness",
+      "body": "Users said they would not connect with someone whose profile looked incomplete or unverified. Empty states created distrust in the platform itself.",
+      "solution": "We added role badges, company verification, and clear empty-state microcopy to reduce perceived risk in new connections."
+    }
+  ],
+
+  "strategy_headline": "Six weeks, three surfaces, one design system — the decisions behind the direction.",
+  "strategy_body": "With 6 weeks and three surfaces to cover (mobile app, user profiles, admin web panel), we had to make hard prioritization calls. I mapped the full user flow before any visual work began, to ensure every screen connected logically and no edge case was missed.",
+  "options": [
+    {
+      "tag": "Option A",
+      "title": "Minimal / LinkedIn-style",
+      "desc": "Light backgrounds, corporate blue palette. Familiar but undifferentiated — would blend in with existing tools users already dismissed.",
+      "chosen": false
+    },
+    {
+      "tag": "Option B",
+      "title": "Dark Premium + Brand Green",
+      "desc": "Dark navy base with #3DC283 primary green. Signals exclusivity, professionalism, and energy — appropriate for a business club positioning.",
+      "chosen": true
+    },
+    {
+      "tag": "Option C",
+      "title": "Warm Editorial",
+      "desc": "Beige + warm typography. More approachable but lacked the premium feel the business club concept required. Tested poorly with target CEO persona.",
+      "chosen": false
+    }
+  ],
+  "strategy_tradeoff": "Option B was chosen because it communicates exactly what Holders promises: access to an exclusive professional network. The green primary (#3DC283) is energetic but not aggressive — appropriate for trust-sensitive B2B interactions. We validated this direction against our target persona (CEO, 30–45) in informal testing, where Option B consistently scored highest on \"feels like a platform I'd pay for.\"",
+
+  "iterations_headline": "From flow diagrams to a tested UI kit — how the design evolved.",
+  "iterations_body": "We focus on user-friendly design, creating wireframes and refining through feedback to ensure smooth navigation and a great experience. Three rounds of iteration refined both the architecture and the component library.",
+  "rounds": [
+    {
+      "label": "Round 1 · Information Architecture",
+      "title": "User flow + low-fidelity wireframes",
+      "body": "Mapped the complete user journey from registration through all primary features. Tested the navigation structure with 4 participants using a paper prototype. The goal was to validate that our tab-based navigation matched users' mental models.",
+      "finding": "Users expected Events to be first in the nav, not third. Mental model was events → people → content. We reordered the navigation and added the event feed directly on the home screen to establish the product's core value immediately."
+    },
+    {
+      "label": "Round 2 · Component Library + Mid-fidelity",
+      "title": "UI kit construction and screen design",
+      "body": "Built the component library first — input states, buttons, event cards, profile chips, navigation, modals — then used it to compose screens. This prevented design inconsistency across 60+ screens and made engineering handoff significantly cleaner.",
+      "finding": "The filter screen was too long as a full-page modal. Users missed filter options below the fold. Solution: converted to a bottom sheet with grouped filter categories and an Apply filter primary CTA always visible."
+    },
+    {
+      "label": "Round 3 · High-fidelity + Usability Test",
+      "title": "Full prototype test with target users",
+      "body": "Ran a Jitter-animated prototype through usability testing with 5 participants matching the primary persona (CEO, 30–45, average tech literacy). Task: find an upcoming event in Kyiv, register, then find a person in the Medicine field.",
+      "finding": "All 5 participants completed both tasks. Key fix: the Business owner role badge was not visible enough on profile cards at list scale — increased badge size and switched from outline to filled style to improve scannability."
+    }
+  ],
+
+  "solution_headline": "A business club that feels premium to join — and effortless to use.",
+  "solution_body": "The final design spans a mobile app (iOS/Android) and a web admin panel for club administrators. Each screen was designed against a single principle: the most important action is always one tap away.",
+  "solution_screens_note": "Key screens — замін заглушки на свої Figma exports",
+  "decisions": [
+    {
+      "tag": "Design Decision",
+      "title": "Home screen: Residents first, Events below — why this order",
+      "body": "Early versions put Events at the top because they had the most visual richness. But testing showed users opened the app primarily to check who was online and who had recently joined — not to browse events. Putting Residents at the top gave the app a social, live quality. Events below felt like a natural extension of the community."
+    },
+    {
+      "tag": "Design Decision",
+      "title": "Advanced filtering — why we didn't simplify it",
+      "body": "An early proposal suggested reducing the filter to just industry and city to reduce complexity. We rejected this after research: the core value proposition of Holders over LinkedIn is precision matching. Removing the Direction of work and Role filters would have made Holders no different from a general search. We kept all filter dimensions and made the UI easier — grouped sections, Remember filter parameters toggle, and inline tag chips."
+    },
+    {
+      "tag": "Design Decision",
+      "title": "Web admin panel — a separate design surface",
+      "body": "Club administrators needed to manage members, approve registrations, create events, and moderate content — workflows that don't fit a mobile interface. We designed the admin panel as a full web app with a data-dense dashboard, avoiding the common mistake of shrinking the mobile design to desktop. Different surface, different interaction model."
+    }
+  ],
+
+  "impact_headline": "A complete product — from zero to handoff in 6 weeks.",
+  "impact_numbers": [
+    {
+      "target": 60,
+      "prefix": "+",
+      "label": "Screens designed across mobile app and web admin",
+      "note": "Mobile app + web panel + design system"
+    },
+    {
+      "target": 5,
+      "prefix": "",
+      "label": "Out of 5 usability test participants completed both core tasks",
+      "note": "Find an event + connect with a resident"
+    },
+    {
+      "target": 6,
+      "prefix": "",
+      "label": "Weeks from research brief to developer handoff",
+      "note": "On-time delivery within sprint constraint"
+    }
+  ],
+  "impact_nda_note": "Holders launched in September 2024. As a B2B product in an early market, quantitative adoption metrics are under NDA. Outcomes above reflect design delivery metrics and usability test results.",
+  "reflections": [
+    {
+      "icon": "💡",
+      "title": "What I'd do differently",
+      "body": "I would push harder for a moderated onboarding study before finalising the registration flow. We validated navigation and core features thoroughly, but the multi-step registration was tested mainly with internal stakeholders. A dedicated drop-off study at each step would have given us harder data to justify further simplification."
+    },
+    {
+      "icon": "🏆",
+      "title": "What I'm most proud of",
+      "body": "The filtering system. It would have been easier to ship a simpler version — and there was pressure to do exactly that. Defending the full filter architecture with research data, and finding a UI solution that made complexity feel effortless, is the decision I'm proudest of. The result is a feature that makes Holders meaningfully better than alternatives."
+    },
+    {
+      "icon": "📚",
+      "title": "What I learned about designing for business networking",
+      "body": "Trust is the product. In professional networking, trust comes from signal quality — who else is in the room, do their profiles look real, are the events worth attending. Every design decision I'm most satisfied with was in service of making users feel they'd joined something worth being part of."
+    }
+  ],
+
+  "next_case_title": "Learning Platform\nUX Overhaul",
+  "next_case_href": "case-study.html"
+}

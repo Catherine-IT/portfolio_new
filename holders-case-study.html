@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holders — Business Communications Platform · Kateryna</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── Holders brand colours (overrides only for this page) ── */
+    :root {
+      --holders-green:  #3DC283;
+      --holders-dark:   #141414;
+      --holders-navy:   #192434;
+    }
+
+    /* Cover — dark brand background */
+    .cs-cover { background: var(--holders-dark); min-height: 540px; }
+    .cs-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cs-cover-ph {
+      width: 100%; height: 100%; min-height: 540px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--holders-green); font-size: 13px; font-family: var(--font-body);
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+
+    /* Accent colour for this case study */
+    .cs-overline { color: var(--holders-green); }
+    .cs-label-num { color: var(--holders-green); }
+
+    /* Screen placeholders — brand style */
+    .screen-ph {
+      background: var(--holders-dark);
+      color: var(--holders-green);
+      border: 1px solid #2a2a2a;
+    }
+
+    /* Holders-branded KPI cells */
+    .kpi-cell { border-top-color: var(--holders-green); }
+
+    /* Image for user persona */
+    .persona-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      background: var(--holders-dark);
+      border-radius: var(--radius-card);
+      padding: 40px;
+      color: #fff;
+      margin: 32px 0;
+    }
+    .persona-card .pc-left {}
+    .persona-card .pc-name {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .persona-card .pc-role {
+      color: var(--holders-green);
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin-bottom: 24px;
+    }
+    .persona-card .pc-row {
+      display: flex; gap: 12px; margin-bottom: 8px;
+      font-size: 14px; color: rgba(255,255,255,.6);
+    }
+    .persona-card .pc-row strong { color: #fff; min-width: 110px; }
+    .persona-card .pc-right { display: flex; flex-direction: column; gap: 16px; }
+    .persona-card .pc-box {
+      background: rgba(255,255,255,.06);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .persona-card .pc-box-label {
+      font-size: 11px; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--holders-green);
+      margin-bottom: 8px;
+    }
+    .persona-card .pc-box p {
+      font-size: 14px; color: rgba(255,255,255,.75);
+      line-height: 1.6; margin: 0;
+    }
+    .persona-quote {
+      border-left: 3px solid var(--holders-green);
+      padding-left: 16px;
+      font-style: italic;
+      color: rgba(255,255,255,.7);
+      font-size: 15px;
+      margin-top: 20px;
+    }
+
+    /* Design process timeline */
+    .process-timeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      margin: 32px 0;
+    }
+    .pt-step {
+      padding: 20px 16px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .pt-step:last-child { border-right: none; }
+    .pt-step-num {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .pt-step-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .pt-step-tasks {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .pt-step.active { background: var(--holders-green); }
+    .pt-step.active .pt-step-name { color: #fff; }
+    .pt-step.active .pt-step-num,
+    .pt-step.active .pt-step-tasks { color: rgba(255,255,255,.7); }
+
+    /* Color palette display */
+    .color-palette {
+      display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0;
+    }
+    .color-swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-width: 100px;
+    }
+    .color-swatch .swatch-block { height: 60px; }
+    .color-swatch .swatch-info {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    .swatch-name { font-weight: 600; }
+    .swatch-hex { color: var(--muted); }
+
+    /* User flow visual */
+    .flow-diagram {
+      background: #f9f9f7;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      margin: 24px 0;
+      font-size: 13px;
+    }
+    .flow-row {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .flow-node {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .flow-node.green {
+      background: var(--holders-green);
+      border-color: var(--holders-green);
+      color: #fff;
+      font-weight: 600;
+    }
+    .flow-node.dark {
+      background: var(--holders-dark);
+      border-color: var(--holders-dark);
+      color: #fff;
+    }
+    .flow-arrow { color: var(--muted); font-size: 16px; }
+    .flow-group {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 8px 0;
+    }
+    .flow-group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .process-timeline { grid-template-columns: repeat(3, 1fr); }
+      .pt-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .persona-card { grid-template-columns: 1fr; }
+      .color-palette { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">K.</a>
+    <a href="index.html" class="nav-back">All Work</a>
+  </nav>
+
+  <!-- =====================================================
+       HERO
+       ===================================================== -->
+  <header class="cs-hero">
+    <span class="cs-overline">Business Networking · Mobile & Web · 2024</span>
+
+    <h1 class="cs-title">
+      <span class="ln"><span>Holders</span></span>
+      <span class="ln"><span>Business</span></span>
+      <span class="ln"><span>Platform</span></span>
+    </h1>
+
+    <!-- BRIEF CARD -->
+    <div class="brief-card rv">
+      <div class="brief-cell">
+        <div class="brief-label">My Role</div>
+        <!-- ЗМІ1НИ: якщо роль інша -->
+        <div class="brief-value">Product Designer<br>(UI/UX)</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Team</div>
+        <div class="brief-value">4 designers<br>Covent IT agency</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Timeline</div>
+        <div class="brief-value">6 weeks</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Key Outcome</div>
+        <div class="brief-value">End-to-end product design</div>
+        <div class="brief-outcome">Full mobile app + web admin panel — from user research to handoff-ready design system</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- COVER IMAGE -->
+  <!-- ЗМІ1НИ: замін <div class="cs-cover-ph"> на <img src="holders-cover.jpg" alt="">
+       Найкраще: горизонтальний mockup з 2-3 телефонами на темному тлі (16:7) -->
+  <div class="cs-cover">
+    <div class="cs-cover-ph">
+      Замін на: holders-cover.jpg — mockup з телефонами на темному тлі
+    </div>
+  </div>
+
+  <!-- =====================================================
+       CASE STUDY BODY
+       ===================================================== -->
+  <div class="cs-body">
+
+    <!-- =====================================================
+         01 — THE PROBLEM
+         ===================================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">The Problem</span>
+        <div class="cs-label-num">01</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">Ukrainian entrepreneurs had no dedicated space to connect, invest, and grow together.</h2>
+
+        <p class="cs-p rv d1">
+          Business networking in Ukraine was fragmented across LinkedIn, Telegram groups, and offline events — none of which were built specifically for the Ukrainian market. Entrepreneurs who wanted to find investors, partners, or simply peers in their industry had no structured platform to do it.
+        </p>
+
+        <p class="cs-p rv d2">
+          Holders was conceived as a business club application — a structured community for CEOs, business owners, and top managers to connect around shared interests, attend curated events, and explore investment opportunities. Our challenge was to design a product simple enough for average-tech-literate users, yet rich enough to replace the scattered tools they were already using.
+        </p>
+
+        <blockquote class="cs-pullquote rv d3">
+          "I would like to have a system to find business events and people by interest."
+          <br><span style="font-size:13px; font-weight:400; color:rgba(255,255,255,.5); margin-top:8px; display:block;">— Oleksandr Vynnyk, 33, CEO · User interview</span>
+        </blockquote>
+
+        <p class="cs-p rv">
+          Existing networking apps suffered from three critical pain points — all of which we needed to solve before users would adopt Holders as their primary professional networking tool.
+        </p>
+
+        <div class="insight-list rv d1" style="margin-top:24px;">
+          <div class="insight-item">
+            <span class="insight-num">P1</span>
+            <div class="insight-text">
+              <strong>Lack of simplicity</strong> — cluttered interfaces with too much information overwhelmed users and increased cognitive load.
+              <div class="insight-so">Solution direction: clean, minimalist design with intuitive navigation and organized content hierarchy.</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">P2</span>
+            <div class="insight-text">
+              <strong>Complicated functionality</strong> — networking apps contained too many parameters with no smart filtering, making it impossible to find the right people.
+              <div class="insight-so">Solution direction: intelligent filtering by industry, role, city, and investment interest — with suggested contacts.</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">P3</span>
+            <div class="insight-text">
+              <strong>Friction-heavy onboarding</strong> — complex registration flows with too many required fields caused significant drop-off before users experienced any product value.
+              <div class="insight-so">Solution direction: simplified onboarding with clear steps, social login, and progressive data collection.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         02 — GOALS & KPIs
+         ===================================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Goals & KPIs</span>
+        <div class="cs-label-num">02</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">Designing a competitive product before the market window closed.</h2>
+
+        <p class="cs-p rv d1">
+          As this was a greenfield product, we defined success metrics before opening Figma. The business had a specific launch window tied to an event industry peak in Ukraine, which meant our 6-week timeline was non-negotiable.
+        </p>
+
+        <div class="kpi-grid rv d1">
+          <div class="kpi-cell">
+            <div class="kpi-type">Business Goal</div>
+            <div class="kpi-metric">Launch a competitive B2B networking product for the Ukrainian market</div>
+            <div class="kpi-desc">Differentiated by smart filtering, event integration, and a focus on investment connections</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-type">Design Goal</div>
+            <div class="kpi-metric">Zero-to-connection in under 3 taps</div>
+            <div class="kpi-desc">From home screen to a relevant business contact or event — without needing to learn the app</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-type">Guardrail Metric</div>
+            <div class="kpi-metric">Onboarding completion for avg. tech-literate users</div>
+            <div class="kpi-desc">Registration complexity must not exceed the technical comfort level of our target persona (CEO, avg. tech literacy)</div>
+          </div>
+        </div>
+
+        <p class="cs-p rv d2" style="margin-top:24px;">
+          The guardrail was the most challenging to balance. Holders needed rich profile data (investments, competencies, company info) to power its matching algorithm — but collecting all of this upfront risked the onboarding abandonment we identified as one of the core problems. We resolved this by separating required fields from optional enrichment data, collecting the latter post-onboarding.
+        </p>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         03 — RESEARCH & INSIGHTS
+         ===================================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Research & Insights</span>
+        <div class="cs-label-num">03</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">Who we were designing for — and what surprised us.</h2>
+
+        <p class="cs-p rv d1">
+          We conducted competitive analysis across 6 business networking platforms, alongside user interviews with Ukrainian entrepreneurs to understand their real workflows. The research surfaced both expected and non-obvious insights that shaped critical design decisions.
+        </p>
+
+        <!-- USER PERSONA -->
+        <div class="persona-card rv d1">
+          <div class="pc-left">
+            <div class="pc-name">Oleksandr Vynnyk</div>
+            <div class="pc-role">CEO · Primary Persona</div>
+            <div class="pc-row"><strong>Age</strong> 33</div>
+            <div class="pc-row"><strong>Status</strong> Married</div>
+            <div class="pc-row"><strong>Location</strong> Kyiv, Ukraine</div>
+            <div class="pc-row"><strong>Tech literacy</strong> Average</div>
+            <div class="pc-row"><strong>Traits</strong> Spender · Growth-focused</div>
+            <blockquote class="persona-quote">
+              "I would like to have a system to find business events and people by interest."
+            </blockquote>
+          </div>
+          <div class="pc-right">
+            <div class="pc-box">
+              <div class="pc-box-label">Needs</div>
+              <p>Convenient search for events based on his interests and professional field. Ability to find peers in the same industry to exchange experiences and explore partnerships.</p>
+            </div>
+            <div class="pc-box">
+              <div class="pc-box-label">Frustrations</div>
+              <p>If event integration is broken or non-seamless, misses reminders and can't access content. Too many irrelevant notifications quickly become a reason to uninstall.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-list rv d2">
+          <div class="insight-item">
+            <span class="insight-num">01</span>
+            <div class="insight-text">
+              <strong>Existing platforms felt foreign — not built for the Ukrainian context</strong>
+              LinkedIn is used passively; Telegram groups lack structure. Neither surfaces investment opportunities or local events in a discoverable way.
+              <div class="insight-so">We designed Holders specifically around Ukrainian geography, industries, and event culture — not as a generic global network.</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">02</span>
+            <div class="insight-text">
+              <strong>Events were the primary entry point — not profile browsing</strong>
+              Entrepreneurs said they first connect with people at events, then continue the relationship digitally. Events weren't a secondary feature — they were the core acquisition loop.
+              <div class="insight-so">Events became a top-level navigation item, not buried. Premium event cards were designed to drive aspiration and urgency.</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">03</span>
+            <div class="insight-text">
+              <strong>"Too many notifications" was the top reason users left networking apps</strong>
+              Users with high-volume notification apps reported turning off all notifications — killing re-engagement.
+              <div class="insight-so">We designed a smart notification system with preference controls visible in onboarding, not buried in settings.</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <span class="insight-num">04</span>
+            <div class="insight-text">
+              <strong>Trust signals matter more than feature richness</strong>
+              Users said they would not connect with someone whose profile looked incomplete or unverified. Empty states created distrust in the platform itself.
+              <div class="insight-so">We added "Business owner" role badges, company verification, and clear empty-state microcopy to reduce perceived risk in new connections.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         04 — STRATEGY
+         ===================================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Strategy</span>
+        <div class="cs-label-num">04</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">Six weeks, three surfaces, one design system — the decisions behind the direction.</h2>
+
+        <p class="cs-p rv d1">
+          With 6 weeks and three surfaces to cover (mobile app, user profiles, admin web panel), we had to make hard prioritization calls. I mapped the full user flow before any visual work began, to ensure every screen connected logically and no edge case was missed.
+        </p>
+
+        <!-- DESIGN PROCESS TIMELINE -->
+        <div class="process-timeline rv d1">
+          <div class="pt-step">
+            <div class="pt-step-num">Week 1</div>
+            <div class="pt-step-name">Research</div>
+            <div class="pt-step-tasks">Competitor analysis · User interviews</div>
+          </div>
+          <div class="pt-step">
+            <div class="pt-step-num">Week 2</div>
+            <div class="pt-step-name">Analysis</div>
+            <div class="pt-step-tasks">User persona · User flow mapping</div>
+          </div>
+          <div class="pt-step active">
+            <div class="pt-step-num">Week 3</div>
+            <div class="pt-step-name">UX Design</div>
+            <div class="pt-step-tasks">Wireframes · Information architecture</div>
+          </div>
+          <div class="pt-step active">
+            <div class="pt-step-num">Week 4</div>
+            <div class="pt-step-name">UI Design</div>
+            <div class="pt-step-tasks">Visual system · Components · Hi-fi screens</div>
+          </div>
+          <div class="pt-step">
+            <div class="pt-step-num">Week 5</div>
+            <div class="pt-step-name">Testing</div>
+            <div class="pt-step-tasks">User testing · Editing · Iterations</div>
+          </div>
+          <div class="pt-step">
+            <div class="pt-step-num">Week 6</div>
+            <div class="pt-step-name">Delivery</div>
+            <div class="pt-step-tasks">Design system · Developer handoff</div>
+          </div>
+        </div>
+
+        <h3 class="rv" style="font-family:var(--font-display); font-size:20px; margin:40px 0 16px;">User Flow</h3>
+        <p class="cs-p rv">
+          The user map outlines the journey from creating an account and setting up a profile, to exploring connections and engaging with event listings. A key architectural decision was allowing guest access to events — lowering the barrier to first value before committing to full registration.
+        </p>
+
+        <!-- SIMPLIFIED FLOW DIAGRAM -->
+        <div class="flow-diagram rv d1">
+          <div class="flow-row">
+            <div class="flow-node green">Start</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node dark">Onboarding</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Are you logged in?</div>
+          </div>
+          <div style="padding-left:32px; margin:8px 0;">
+            <div class="flow-group">
+              <div class="flow-group-label">Not logged in</div>
+              <div class="flow-row">
+                <div class="flow-node">Login / Register</div>
+                <span class="flow-arrow">·</span>
+                <div class="flow-node">Password recovery</div>
+                <span class="flow-arrow">·</span>
+                <div class="flow-node">Guest access → Events calendar</div>
+              </div>
+            </div>
+            <div class="flow-group" style="margin-top:8px;">
+              <div class="flow-group-label">Logged in — Navigation bar: Main · Events · Content · Residents · More</div>
+              <div class="flow-row">
+                <div class="flow-node green">Residents</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">Browse · Filter · Profile · Connect</div>
+              </div>
+              <div class="flow-row" style="margin-top:6px;">
+                <div class="flow-node green">Events</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">Event card · Register · My events</div>
+              </div>
+              <div class="flow-row" style="margin-top:6px;">
+                <div class="flow-node green">Content</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">Videos · Subcube content</div>
+              </div>
+            </div>
+            <div class="flow-group" style="margin-top:8px;">
+              <div class="flow-group-label">Registration flow (new users)</div>
+              <div class="flow-row">
+                <div class="flow-node dark">Verification</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">Own info</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">Competencies</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">Investments</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">Company info</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPTION CARDS -->
+        <h3 class="rv" style="font-family:var(--font-display); font-size:20px; margin:40px 0 16px;">Visual Direction — 3 options considered</h3>
+
+        <div class="option-grid rv d2">
+          <div class="option-card">
+            <div class="option-tag">Option A</div>
+            <div class="option-title">Minimal / LinkedIn-style</div>
+            <div class="option-desc">Light backgrounds, corporate blue palette. Familiar but undifferentiated — would blend in with existing tools users already dismissed.</div>
+          </div>
+          <div class="option-card chosen">
+            <span class="chosen-badge">✓ Chosen</span>
+            <div class="option-tag">Option B</div>
+            <div class="option-title">Dark Premium + Brand Green</div>
+            <div class="option-desc">Dark navy base with #3DC283 primary green. Signals exclusivity, professionalism, and energy — appropriate for a business club positioning.</div>
+          </div>
+          <div class="option-card">
+            <div class="option-tag">Option C</div>
+            <div class="option-title">Warm Editorial</div>
+            <div class="option-desc">Beige + warm typography. More approachable but lacked the premium feel the business club concept required. Tested poorly with target CEO persona.</div>
+          </div>
+        </div>
+
+        <div class="tradeoff rv d3">
+          <strong>Why dark + green</strong>
+          Option B was chosen because it communicates exactly what Holders promises: access to an exclusive professional network. The green primary (#3DC283) is energetic but not aggressive — appropriate for trust-sensitive B2B interactions. We validated this direction against our target persona (CEO, 30–45) in informal testing, where Option B consistently scored highest on "feels like a platform I'd pay for."
+        </div>
+
+        <!-- COLOUR PALETTE -->
+        <h3 class="rv" style="font-family:var(--font-display); font-size:20px; margin:40px 0 16px;">Design System — Colour & Type</h3>
+        <p class="cs-p rv">
+          The typography and color scheme are designed to enhance readability and visual appeal, with a clean and professional font paired with a cohesive color palette that reflects the club's branding and industry focus.
+        </p>
+        <div class="color-palette rv d1">
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#3DC283;"></div>
+            <div class="swatch-info"><div class="swatch-name">Primary</div><div class="swatch-hex">#3DC283</div></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#141414;"></div>
+            <div class="swatch-info"><div class="swatch-name">Secondary</div><div class="swatch-hex">#141414</div></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#192434;"></div>
+            <div class="swatch-info"><div class="swatch-name">Text</div><div class="swatch-hex">#192434</div></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#FFFFFF; border-bottom: 1px solid #e0e0e0;"></div>
+            <div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#FFFFFF</div></div>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-block" style="background:#E21D12;"></div>
+            <div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">#E21D12</div></div>
+          </div>
+        </div>
+        <p class="cs-p rv d2" style="margin-top:8px;">
+          Typography: <strong>Helvetica</strong> — Regular, Medium, Bold. Chosen for its neutrality and universality: it doesn't compete with content, scales well at small sizes in UI, and is familiar enough to reduce cognitive load for average-tech-literacy users.
+        </p>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         05 — ITERATIONS
+         ===================================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Iterations</span>
+        <div class="cs-label-num">05</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">From flow diagrams to a tested UI kit — how the design evolved.</h2>
+
+        <p class="cs-p rv d1">
+          We focus on user-friendly design, creating wireframes and refining through feedback to ensure smooth navigation and a great experience. Three rounds of iteration refined both the architecture and the component library.
+        </p>
+
+        <div class="iter-list">
+          <div class="iter-step rv">
+            <div>
+              <div class="iter-step-label">Round 1 · Information Architecture</div>
+              <div class="iter-step-title">User flow + low-fidelity wireframes</div>
+              <p>Mapped the complete user journey from registration through all primary features. Tested the navigation structure with 4 participants using a paper prototype. The goal was to validate that our tab-based navigation (Main, Events, Content, Residents, More) matched users' mental models.</p>
+              <div class="iter-change">
+                Finding: users expected "Events" to be first in the nav, not third. Mental model was events → people → content, not the reverse. We reordered the navigation accordingly, and added the event feed directly on the home screen to establish the product's core value immediately.
+              </div>
+            </div>
+            <div class="iter-img">
+              <!-- ЗМІ1НИ: <img src="holders-iter-1.jpg" alt="Low-fi wireframes"> -->
+              Замін на: wireframes (flow-diagram + low-fi screens)
+            </div>
+          </div>
+
+          <div class="iter-step rv d1">
+            <div>
+              <div class="iter-step-label">Round 2 · Component Library + Mid-fidelity</div>
+              <div class="iter-step-title">UI kit construction and screen design</div>
+              <p>Built the component library first — input states, buttons, event cards, profile chips, navigation, modals — then used it to compose screens. This prevented design inconsistency across 60+ screens and made engineering handoff significantly cleaner.</p>
+              <div class="iter-change">
+                Finding: the filter screen (country, city, industry, role) was too long as a full-page modal. Users missed filter options below the fold. Solution: converted to a bottom sheet with grouped filter categories and an "Apply filter" primary CTA always visible.
+              </div>
+            </div>
+            <div class="iter-img">
+              <!-- ЗМІ1НИ: <img src="holders-iter-2.jpg" alt="UI Kit components"> -->
+              Замін на: UI Kit компоненти
+            </div>
+          </div>
+
+          <div class="iter-step rv d2">
+            <div>
+              <div class="iter-step-label">Round 3 · High-fidelity + Usability Test</div>
+              <div class="iter-step-title">Full prototype test with target users</div>
+              <p>Ran a Jitter-animated prototype through usability testing with 5 participants matching the primary persona (CEO, 30–45, average tech literacy). Task: find an upcoming event in Kyiv, register, then find a person in the Medicine field.</p>
+              <div class="iter-change">
+                All 5 participants completed both tasks. One key fix: the "Business owner" role badge was not visible enough on profile cards at list scale — we increased badge size and switched from outline to filled style to improve scannability. Also added "NEW" labels for recently joined members to drive connection behaviour.
+              </div>
+            </div>
+            <div class="iter-img">
+              <!-- ЗМІ1НИ: <img src="holders-iter-3.jpg" alt="Hi-fi prototype"> -->
+              Замін на: hi-fi screens / Jitter prototype
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         06 — THE SOLUTION
+         ===================================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">The Solution</span>
+        <div class="cs-label-num">06</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">A business club that feels premium to join — and effortless to use.</h2>
+
+        <p class="cs-p rv d1">
+          The final design spans a mobile app (iOS/Android) and a web admin panel for club administrators. Each screen was designed against a single principle: the most important action is always one tap away.
+        </p>
+
+        <!-- SCREENS -->
+        <!-- ЗМІ1НИ: замін заглушки на реальні скріншоти з Figma
+             Експорт: 2× PNG, мінімум 800px ширина, темне тло -->
+        <p class="screen-note rv">Key screens — замін заглушки на свої Figma exports</p>
+        <div class="solution-screens rv d1">
+          <div class="screen">
+            <div class="screen-ph">Home Screen<br>Residents + Events feed</div>
+          </div>
+          <div class="screen">
+            <div class="screen-ph">User Profile<br>Business owner view</div>
+          </div>
+          <div class="screen full-width">
+            <div class="screen-ph">Residents — Search with filters (Country · City · Industry · Role) · Full-width mockup</div>
+          </div>
+          <div class="screen">
+            <div class="screen-ph">Events Screen<br>Events / My Events</div>
+          </div>
+          <div class="screen">
+            <div class="screen-ph">Onboarding<br>Registration flow</div>
+          </div>
+        </div>
+
+        <div class="decision-box rv d2">
+          <span class="decision-tag">Design Decision</span>
+          <h4>Home screen: Residents first, Events below — why this order</h4>
+          <p>Early versions put Events at the top because they had the most visual richness. But testing showed users opened the app primarily to check who was online and who had recently joined — not to browse events. Putting Residents (with avatar stack and "All of them →" CTA) at the top gave the app a social, live quality. Events below felt like a natural extension of the community, not the product's core identity.</p>
+        </div>
+
+        <div class="decision-box rv d3">
+          <span class="decision-tag">Design Decision</span>
+          <h4>Advanced filtering — why we didn't simplify it</h4>
+          <p>An early proposal suggested reducing the filter to just "industry" and "city" to reduce complexity. We rejected this after research: the core value proposition of Holders over LinkedIn is precision matching. Removing the "Direction of work" and "Role" filters would have made Holders no different from a general search. We kept all filter dimensions and made the UI easier — grouped sections, "Remember filter parameters" toggle, and inline tag chips — rather than reducing the filtering power itself.</p>
+        </div>
+
+        <div class="decision-box rv d4">
+          <span class="decision-tag">Design Decision</span>
+          <h4>Web admin panel — a separate design surface</h4>
+          <p>"Convenient web application for administrators" was not an afterthought. Club administrators needed to manage members, approve registrations, create events, and moderate content — workflows that don't fit a mobile interface. We designed the admin panel as a full web app with a data-dense dashboard, avoiding the common mistake of shrinking the mobile design to desktop. Different surface, different interaction model.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         07 — IMPACT
+         ===================================================== -->
+    <div class="cs-section">
+      <div class="cs-label rv">
+        <span class="cs-label-tag">Impact</span>
+        <div class="cs-label-num">07</div>
+      </div>
+
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">A complete product — from zero to handoff in 6 weeks.</h2>
+
+        <div class="impact-grid rv d1">
+          <div class="impact-cell">
+            <div class="impact-n" data-target="60" data-prefix="+">0</div>
+            <div class="impact-l">Screens designed across mobile app and web admin</div>
+            <div class="impact-note">Mobile app + web panel + design system</div>
+          </div>
+          <div class="impact-cell">
+            <div class="impact-n" data-target="5" data-prefix="">0</div>
+            <div class="impact-l">Out of 5 usability test participants completed both core tasks</div>
+            <div class="impact-note">Find an event + connect with a resident</div>
+          </div>
+          <div class="impact-cell">
+            <div class="impact-n" data-target="6" data-prefix="">0</div>
+            <div class="impact-l">Weeks from research brief to developer handoff</div>
+            <div class="impact-note">On-time delivery within sprint constraint</div>
+          </div>
+        </div>
+
+        <p class="cs-p rv d2" style="margin-top:8px; font-size:13px; color:var(--muted);">
+          Holders launched in September 2024. As a B2B product in an early market, quantitative adoption metrics are under NDA. Outcomes above reflect design delivery metrics and usability test results.
+        </p>
+
+        <div class="reflection-list rv d3">
+          <div class="reflection-item">
+            <span class="reflection-icon">💡</span>
+            <div>
+              <h4>What I'd do differently</h4>
+              <p>I would push harder for a moderated onboarding study before finalising the registration flow. We validated navigation and core features thoroughly, but the multi-step registration (Verification → Own info → Competencies → Investments → Company) was tested mainly with internal stakeholders. A dedicated drop-off study at each step would have given us harder data to justify further simplification.</p>
+            </div>
+          </div>
+          <div class="reflection-item">
+            <span class="reflection-icon">🏆</span>
+            <div>
+              <h4>What I'm most proud of</h4>
+              <p>The filtering system. It would have been easier to ship a simpler version — and there was pressure to do exactly that. Defending the full filter architecture with research data, and finding a UI solution that made complexity feel effortless, is the decision I'm proudest of. The result is a feature that makes Holders meaningfully better than alternatives, not just different.</p>
+            </div>
+          </div>
+          <div class="reflection-item">
+            <span class="reflection-icon">📚</span>
+            <div>
+              <h4>What I learned about designing for business networking</h4>
+              <p>Trust is the product. In health, trust comes from accuracy. In professional networking, it comes from signal quality — who else is in the room, do their profiles look real, are the events worth attending. Every design decision I'm most satisfied with — badge visibility, "NEW" member labels, premium event cards, verified profiles — was in service of making users feel they'd joined something worth being part of.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .cs-body -->
+
+  <!-- NEXT CASE STUDY -->
+  <!-- ЗМІ1НИ: назву і href наступного кейсу -->
+  <a href="case-study.html" class="next-case rv">
+    <div class="next-label">Next Case Study</div>
+    <div class="next-title">
+      Learning Platform<br>UX Overhaul
+    </div>
+    <div class="next-arrow">↗</div>
+  </a>
+
+  <!-- =====================================================
+       JAVASCRIPT
+       ===================================================== -->
+  <script>
+    // ── CUSTOM CURSOR ──────────────────────────────────────
+    const dot  = document.getElementById('cur-dot');
+    const ring = document.getElementById('cur-ring');
+    let rx=0, ry=0, mx=0, my=0;
+    document.addEventListener('mousemove', e => {
+      mx=e.clientX; my=e.clientY;
+      dot.style.left=mx+'px'; dot.style.top=my+'px';
+    });
+    (function loop(){
+      rx+=(mx-rx)*.11; ry+=(my-ry)*.11;
+      ring.style.left=rx+'px'; ring.style.top=ry+'px';
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a, .option-card, .card').forEach(el=>{
+      el.addEventListener('mouseenter',()=>document.body.classList.add('cur-hover'));
+      el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-hover'));
+    });
+
+    // ── NAV SCROLL ─────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll',()=>{
+      nav.classList.toggle('stuck', window.scrollY>60);
+    });
+
+    // ── SCROLL REVEAL ──────────────────────────────────────
+    const ro = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+    },{ threshold:.1 });
+    document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+    // ── IMPACT COUNTER ─────────────────────────────────────
+    const co = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting) return;
+        const el=e.target, end=+el.dataset.target, pre=el.dataset.prefix??'+';
+        let cur=0;
+        const step=end/(1400/16);
+        const t=setInterval(()=>{
+          cur+=step;
+          if(cur>=end){ cur=end; clearInterval(t); }
+          el.textContent=pre+Math.floor(cur);
+        },16);
+        co.unobserve(el);
+      });
+    },{threshold:.5});
+    document.querySelectorAll('.impact-n').forEach(el=>co.observe(el));
+  </script>
+</body>
+</html>

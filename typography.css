@@ -1,0 +1,164 @@
+/* =====================================================
+   TYPOGRAPHY.CSS
+   Один файл для керування всіма шрифтами портфоліо.
+   Зміни тут — оновиться на ВСІХ сторінках одразу.
+   ===================================================== */
+
+
+/* =====================================================
+   КРОК 1 — ПІДКЛЮЧЕННЯ ШРИФТІВ З GOOGLE FONTS
+
+   Щоб змінити шрифт:
+   1. Зайди на fonts.google.com
+   2. Обери шрифт → натисни "Get font" → "Get embed code"
+   3. Скопіюй @import рядок і встав замість рядків нижче
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap');
+
+/*
+   ПОПУЛЯРНІ АЛЬТЕРНАТИВИ — просто розкоментуй потрібний
+   (і закоментуй рядок вище):
+
+   Більш округлий, дружній стиль:
+   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+   Класичний editorial:
+   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700;800&display=swap');
+
+   Мінімалістичний tech-стиль:
+   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+   Теплий, human-centered:
+   @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600&family=Fraunces:wght@700;800&display=swap');
+*/
+
+
+/* =====================================================
+   КРОК 2 — ЗМІННІ ШРИФТІВ
+
+   --font-display  → великі заголовки (hero, секції)
+   --font-body     → основний текст, параграфи
+
+   Якщо змінила @import вище — зміни назву шрифту тут.
+   Назва повинна точно співпадати з тією що в @import.
+   ===================================================== */
+
+:root {
+  /* ЗМІ1НИ: назву шрифту для заголовків */
+  --font-display: 'Syne', sans-serif;
+
+  /* ЗМІ1НИ: назву шрифту для тексту */
+  --font-body:    'Inter', sans-serif;
+}
+
+/*
+   ПРИКЛАД — якщо обрала DM Sans + DM Serif Display:
+
+   :root {
+     --font-display: 'DM Serif Display', serif;
+     --font-body:    'DM Sans', sans-serif;
+   }
+*/
+
+
+/* =====================================================
+   КРОК 3 — РОЗМІРИ ШРИФТІВ
+
+   Змінюй ці значення щоб зробити текст більшим або меншим.
+   clamp(мінімум, бажаний-розмір, максимум)
+   — мінімум: на телефоні
+   — максимум: на великому моніторі
+   ===================================================== */
+
+:root {
+  /* Головний заголовок Hero ("Product Designer") */
+  --size-hero:       clamp(72px, 13vw, 164px);
+
+  /* Заголовки секцій (About, Work, Experience...) */
+  --size-section-h:  clamp(30px, 4.5vw, 60px);
+
+  /* Заголовок кейсу на сторінці кейсу */
+  --size-case-h:     clamp(40px, 7vw, 96px);
+
+  /* Заголовок всередині кейсу (h2 в секціях) */
+  --size-case-inner: clamp(24px, 3vw, 38px);
+
+  /* Основний текст параграфів */
+  --size-body:       16px;
+
+  /* Маленький текст (теги, підписи) */
+  --size-small:      13px;
+
+  /* Цифри статистики */
+  --size-stat:       clamp(44px, 6.5vw, 76px);
+
+  /* Цифри Impact в кейсі */
+  --size-impact:     clamp(36px, 4vw, 56px);
+}
+
+
+/* =====================================================
+   КРОК 4 — ТОВЩИНА (WEIGHT) ШРИФТІВ
+
+   400 = Regular, 500 = Medium,
+   600 = SemiBold, 700 = Bold, 800 = ExtraBold
+
+   Увага: шрифт повинен мати цей weight в @import,
+   інакше браузер підбере найближчий.
+   ===================================================== */
+
+:root {
+  --weight-heading:  800;   /* заголовки */
+  --weight-subhead:  700;   /* підзаголовки */
+  --weight-medium:   500;   /* кнопки, теги */
+  --weight-regular:  400;   /* основний текст */
+  --weight-light:    300;   /* тонкий текст */
+}
+
+
+/* =====================================================
+   КРОК 5 — МІЖРЯДКОВИЙ ІНТЕРВАЛ (LINE HEIGHT)
+
+   Для великих заголовків: менше (0.9–1.1)
+   Для тексту: більше (1.6–1.8)
+   ===================================================== */
+
+:root {
+  --leading-tight:   0.9;   /* hero заголовки */
+  --leading-snug:    1.1;   /* заголовки секцій */
+  --leading-normal:  1.6;   /* навігація, кнопки */
+  --leading-relaxed: 1.8;   /* параграфи в кейсі */
+}
+
+
+/* =====================================================
+   КРОК 6 — МІЖЛІТЕРНИЙ ІНТЕРВАЛ (LETTER SPACING)
+
+   Від'ємні значення стискають літери (добре для
+   великих bold заголовків). Позитивні — розсувають
+   (добре для uppercase тегів).
+   ===================================================== */
+
+:root {
+  --tracking-tighter: -0.05em;  /* hero title */
+  --tracking-tight:   -0.03em;  /* section headings */
+  --tracking-normal:   0em;     /* body text */
+  --tracking-wide:     0.07em;  /* tags, labels */
+  --tracking-wider:    0.10em;  /* small uppercase */
+}
+
+
+/* =====================================================
+   БАЗОВІ СТИЛІ — застосовуються автоматично
+   Не обов'язково змінювати
+   ===================================================== */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--leading-normal);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

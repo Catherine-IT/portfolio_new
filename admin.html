@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio CMS — Kateryna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F6F2; --bg2: #fff; --border: #E2E1DB;
+      --text: #0C0C0C; --muted: #999; --green: #3DC283;
+      --red: #E21D12; --font: 'Inter', system-ui, sans-serif;
+      --r: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+    .hidden { display: none !important; }
+
+    /* ── Inputs ── */
+    label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; margin-top: 18px; }
+    label:first-child { margin-top: 0; }
+    input, textarea, select {
+      width: 100%; padding: 9px 13px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; font-family: var(--font);
+      background: var(--bg2); color: var(--text); outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, textarea:focus { border-color: var(--green); }
+    textarea { resize: vertical; min-height: 72px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .help { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .help a { color: var(--green); }
+
+    /* ── Buttons ── */
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 100px; font-size: 13px; font-weight: 600; font-family: var(--font); cursor: pointer; border: none; transition: all .15s; text-decoration: none; }
+    .btn-dark  { background: var(--text); color: #fff; }
+    .btn-dark:hover { background: #333; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { opacity: .88; }
+    .btn-ghost { background: none; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--text); }
+    .btn-red   { background: none; color: var(--red); border: 1px solid #fcccc0; }
+    .btn-red:hover { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-sm { padding: 5px 13px; font-size: 12px; }
+    .btn:disabled { opacity: .45; pointer-events: none; }
+
+    /* ── Toast ── */
+    #toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(8px); background: var(--text); color: #fff; padding: 10px 22px; border-radius: 100px; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 9999; white-space: nowrap; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #toast.err  { background: var(--red); }
+
+    /* ── AUTH ── */
+    #screen-auth { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+    .auth-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 48px; width: 100%; max-width: 460px; }
+    .auth-logo { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .auth-sub  { color: var(--muted); margin-bottom: 40px; font-size: 14px; }
+    .auth-step { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--green); font-weight: 700; margin-bottom: 20px; }
+
+    /* ── DASHBOARD ── */
+    .top-bar { position: sticky; top: 0; z-index: 20; background: rgba(247,246,242,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); height: 56px; display: flex; align-items: center; padding: 0 28px; gap: 12px; }
+    .top-logo { font-weight: 800; font-size: 16px; flex: 1; }
+    .top-repo { font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 100px; padding: 4px 12px; }
+
+    .dash-body  { padding: 36px 28px; max-width: 1100px; margin: 0 auto; }
+    .dash-head  { margin-bottom: 28px; }
+    .dash-title { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+    .dash-desc  { color: var(--muted); }
+
+    .cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .case-card  { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r); padding: 22px; cursor: default; }
+    .case-card-tag   { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+    .case-card-title { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+    .case-card-meta  { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    .case-card-btns  { display: flex; gap: 8px; }
+
+    .new-card { background: none; border: 2px dashed var(--border); border-radius: var(--r); min-height: 130px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; transition: all .15s; }
+    .new-card:hover { border-color: var(--green); color: var(--green); }
+
+    .loading { display: flex; align-items: center; gap: 10px; color: var(--muted); padding: 16px 0; }
+    .spin { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--green); border-radius: 50%; animation: spin .7s linear infinite; flex-shrink: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── EDITOR ── */
+    .editor-bar { position: sticky; top: 0; z-index: 20; background: rgba(247,246,242,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); height: 56px; display: flex; align-items: center; padding: 0 28px; gap: 10px; }
+    .editor-bar-title { font-weight: 700; flex: 1; font-size: 15px; }
+
+    .editor-layout { display: grid; grid-template-columns: 200px 1fr; min-height: calc(100vh - 56px); }
+    .editor-nav { border-right: 1px solid var(--border); padding: 20px 0; position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; background: var(--bg2); }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; border-left: 3px solid transparent; transition: all .12s; }
+    .nav-item:hover { color: var(--text); background: rgba(0,0,0,.025); }
+    .nav-item.active { color: var(--text); border-left-color: var(--green); background: rgba(61,194,131,.06); font-weight: 600; }
+    .nav-num { font-size: 10px; background: var(--border); border-radius: 100px; padding: 1px 7px; color: var(--muted); }
+    .nav-item.active .nav-num { background: var(--green); color: #fff; }
+
+    .editor-main { padding: 32px 40px 80px; max-width: 780px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-title { font-size: 20px; font-weight: 800; margin-bottom: 3px; }
+    .panel-desc  { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+
+    .repeat-block { border: 1px solid var(--border); border-radius: var(--r); padding: 20px; margin-bottom: 12px; background: var(--bg); }
+    .repeat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+    hr.divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .editor-layout { grid-template-columns: 1fr; }
+      .editor-nav { display: none; }
+      .row2, .row3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- ════════════════════════════════
+     AUTH SCREEN
+     ════════════════════════════════ -->
+<div id="screen-auth">
+  <div class="auth-box">
+    <div class="auth-logo">✦ Portfolio CMS</div>
+    <p class="auth-sub">Підключи GitHub — і зможеш публікувати кейси прямо звідси, без коду.</p>
+
+    <div class="auth-step">Крок 1 — GitHub репозиторій</div>
+    <label>GitHub Username</label>
+    <input id="cfg-owner" type="text" placeholder="наприклад: kateryna-yef">
+    <label>Назва репозиторію</label>
+    <input id="cfg-repo" type="text" placeholder="наприклад: portfolio">
+    <label>Гілка (branch)</label>
+    <input id="cfg-branch" type="text" value="main" placeholder="main">
+
+    <hr class="divider" style="margin:24px 0;">
+    <div class="auth-step">Крок 2 — Personal Access Token</div>
+    <label>GitHub PAT <span style="font-weight:400;text-transform:none;letter-spacing:0;">(зберігається тільки локально)</span></label>
+    <input id="cfg-pat" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+    <p class="help">
+      Де взяти? <a href="https://github.com/settings/tokens/new?scopes=repo&description=Portfolio+CMS" target="_blank">GitHub → Settings → Developer → Tokens (classic)</a>
+      → New token → вибери scope <strong>repo</strong> → Generate → скопіюй.
+    </p>
+
+    <div style="margin-top:28px; display:flex; gap:10px;">
+      <button class="btn btn-green" onclick="saveAuth()" style="flex:1;">Підключити GitHub →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     DASHBOARD
+     ════════════════════════════════ -->
+<div id="screen-dash" class="hidden">
+  <div class="top-bar">
+    <span class="top-logo">✦ Portfolio CMS</span>
+    <span class="top-repo" id="dash-repo-label"></span>
+    <button class="btn btn-ghost btn-sm" onclick="showAuth()">⚙ Налаштування</button>
+    <button class="btn btn-green btn-sm" onclick="newCase()">+ Новий кейс</button>
+  </div>
+
+  <div class="dash-body">
+    <div class="dash-head">
+      <div class="dash-title">Кейси</div>
+      <div class="dash-desc">Редагуй → Save → Netlify задеплоїть автоматично (~30 сек)</div>
+    </div>
+    <div id="cases-list">
+      <div class="loading"><div class="spin"></div> Завантажую з GitHub...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     EDITOR
+     ════════════════════════════════ -->
+<div id="screen-editor" class="hidden">
+  <div class="editor-bar">
+    <button class="btn btn-ghost btn-sm" onclick="showDash()">← Назад</button>
+    <span class="editor-bar-title" id="editor-title">Новий кейс</span>
+    <button class="btn btn-ghost btn-sm" onclick="previewCase()">👁 Preview</button>
+    <button class="btn btn-green" id="btn-publish" onclick="publishCase()">Опублікувати ↑</button>
+  </div>
+
+  <div class="editor-layout">
+    <!-- Nav -->
+    <nav class="editor-nav">
+      <div class="nav-item active" onclick="gotoPanel('p-meta')">
+        <span>Проект</span>
+      </div>
+      <div class="nav-item" onclick="gotoPanel('p-problem')">
+        <span>Проблема</span><span class="nav-num">01</span>
+      </div>
+      <div class="nav-item" onclick="gotoPanel('p-goals')">
+        <span>Цілі</span><span class="nav-num">02</span>
+      </div>
+      <div class="nav-item" onclick="gotoPanel('p-research')">
+        <span>Дослідження</span><span class="nav-num">03</span>
+      </div>
+      <div class="nav-item" onclick="gotoPanel('p-strategy')">
+        <span>Стратегія</span><span class="nav-num">04</span>
+      </div>
+      <div class="nav-item" onclick="gotoPanel('p-iterations')">
+        <span>Ітерації</span><span class="nav-num">05</span>
+      </div>
+      <div class="nav-item" onclick="gotoPanel('p-solution')">
+        <span>Рішення</span><span class="nav-num">06</span>
+      </div>
+      <div class="nav-item" onclick="gotoPanel('p-impact')">
+        <span>Результат</span><span class="nav-num">07</span>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="editor-main">
+
+      <!-- PROJECT -->
+      <div id="p-meta" class="panel active">
+        <div class="panel-title">Проект</div>
+        <div class="panel-desc">Загальна інформація — відображається у hero та на картці портфоліо.</div>
+        <label>Назва кейсу</label>
+        <input id="f-title" placeholder="Holders — Business Platform">
+        <div class="row3" style="margin-top:0;">
+          <div>
+            <label>Рядки заголовку (рядок 1)</label>
+            <input id="f-line1" placeholder="Holders">
+          </div>
+          <div>
+            <label>Рядок 2</label>
+            <input id="f-line2" placeholder="Business">
+          </div>
+          <div>
+            <label>Рядок 3</label>
+            <input id="f-line3" placeholder="Platform">
+          </div>
+        </div>
+        <label>Підзаголовок (overline)</label>
+        <input id="f-overline" placeholder="Business Networking · Mobile & Web · 2024">
+        <div class="row2">
+          <div>
+            <label>Тег картки</label>
+            <input id="f-card-tag" placeholder="Business Networking · Mobile & Web">
+          </div>
+          <div>
+            <label>Slug (ім'я файлу)</label>
+            <input id="f-slug" placeholder="holders">
+            <p class="help">Файл збережеться як <code>{slug}-case-study.html</code></p>
+          </div>
+        </div>
+        <label>Обкладинка (ім'я файлу або URL)</label>
+        <input id="f-cover" placeholder="holders-cover.jpg або залиш порожнім">
+
+        <hr class="divider">
+        <div class="panel-title" style="font-size:16px;">Brief Card</div>
+        <div class="row2">
+          <div>
+            <label>Роль</label>
+            <input id="f-role" placeholder="Product Designer (UI/UX)">
+          </div>
+          <div>
+            <label>Команда</label>
+            <input id="f-team" placeholder="4 designers · Covent IT agency">
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label>Тривалість</label>
+            <input id="f-timeline" placeholder="6 weeks">
+          </div>
+          <div>
+            <label>Ключовий результат (коротко)</label>
+            <input id="f-key-outcome" placeholder="End-to-end product design">
+          </div>
+        </div>
+        <label>Результат (деталі)</label>
+        <input id="f-outcome-detail" placeholder="Full mobile app + web admin panel — from user research to handoff-ready design system">
+
+        <hr class="divider">
+        <div class="panel-title" style="font-size:16px;">Наступний кейс</div>
+        <div class="row2">
+          <div>
+            <label>Назва (Enter для нового рядка)</label>
+            <input id="f-next-title" placeholder="Learning Platform&#10;UX Overhaul">
+          </div>
+          <div>
+            <label>Посилання</label>
+            <input id="f-next-href" placeholder="case-study.html">
+          </div>
+        </div>
+      </div>
+
+      <!-- PROBLEM -->
+      <div id="p-problem" class="panel">
+        <div class="panel-title">The Problem</div>
+        <div class="panel-desc">Встанови контекст: яка бізнес-проблема, хто користувачі, чому це критично зараз.</div>
+        <label>Заголовок секції</label>
+        <textarea id="f-prob-h" rows="2" placeholder="Ukrainian entrepreneurs had no dedicated space to connect..."></textarea>
+        <label>Параграф 1 — контекст</label>
+        <textarea id="f-prob-p1"></textarea>
+        <label>Параграф 2 — користувачі</label>
+        <textarea id="f-prob-p2"></textarea>
+        <label>Цитата з інтерв'ю</label>
+        <input id="f-prob-q" placeholder="I would like to have a system to find business events and people by interest.">
+        <label>Автор цитати</label>
+        <input id="f-prob-qa" placeholder="Oleksandr Vynnyk, 33, CEO · User interview">
+        <label>Параграф 3 — терміновість / масштаб</label>
+        <textarea id="f-prob-p3"></textarea>
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Проблеми (3 штуки)</div>
+        ${[1,2,3].map(i=>`
+        <div class="repeat-block">
+          <div class="repeat-label">Проблема ${i}</div>
+          <div class="row2">
+            <div><label>Номер</label><input id="f-prob${i}-num" placeholder="P${i}"></div>
+            <div><label>Назва</label><input id="f-prob${i}-title" placeholder="Назва проблеми"></div>
+          </div>
+          <label>Опис</label><textarea id="f-prob${i}-body" rows="2"></textarea>
+          <label>Напрямок вирішення</label><input id="f-prob${i}-sol" placeholder="Solution direction...">
+        </div>`).join('')}
+      </div>
+
+      <!-- GOALS -->
+      <div id="p-goals" class="panel">
+        <div class="panel-title">Goals & KPIs</div>
+        <div class="panel-desc">Що означає "готово" до того як відкриєш Figma.</div>
+        <label>Заголовок</label>
+        <textarea id="f-goals-h" rows="2"></textarea>
+        <label>Вступний параграф</label>
+        <textarea id="f-goals-body"></textarea>
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">KPI (3 клітинки)</div>
+        ${[1,2,3].map(i=>`
+        <div class="repeat-block">
+          <div class="repeat-label">KPI ${i}</div>
+          <label>Тип</label><input id="f-kpi${i}-type" placeholder="Business Goal / Design Goal / Guardrail Metric">
+          <label>Метрика</label><input id="f-kpi${i}-metric">
+          <label>Опис</label><textarea id="f-kpi${i}-desc" rows="2"></textarea>
+        </div>`).join('')}
+        <label>Заключний параграф</label>
+        <textarea id="f-goals-note"></textarea>
+      </div>
+
+      <!-- RESEARCH -->
+      <div id="p-research" class="panel">
+        <div class="panel-title">Research & Insights</div>
+        <div class="panel-desc">Що показали дані і що здивувало.</div>
+        <label>Заголовок</label>
+        <textarea id="f-res-h" rows="2"></textarea>
+        <label>Вступний параграф</label>
+        <textarea id="f-res-body"></textarea>
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">User Persona</div>
+        <div class="row2">
+          <div><label>Ім'я</label><input id="f-p-name"></div>
+          <div><label>Роль / тег</label><input id="f-p-role" placeholder="CEO · Primary Persona"></div>
+        </div>
+        <div class="row3">
+          <div><label>Вік</label><input id="f-p-age"></div>
+          <div><label>Статус</label><input id="f-p-status"></div>
+          <div><label>Локація</label><input id="f-p-location"></div>
+        </div>
+        <div class="row2">
+          <div><label>Tech literacy</label><input id="f-p-tech"></div>
+          <div><label>Риси</label><input id="f-p-traits"></div>
+        </div>
+        <label>Цитата персони</label>
+        <input id="f-p-quote">
+        <label>Потреби</label>
+        <textarea id="f-p-needs" rows="2"></textarea>
+        <label>Frustrations</label>
+        <textarea id="f-p-frustrations" rows="2"></textarea>
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Інсайти (4 штуки)</div>
+        ${[1,2,3,4].map(i=>`
+        <div class="repeat-block">
+          <div class="repeat-label">Інсайт ${i}</div>
+          <div class="row2">
+            <div><label>Номер</label><input id="f-ins${i}-num" placeholder="0${i}"></div>
+            <div><label>Заголовок</label><input id="f-ins${i}-title"></div>
+          </div>
+          <label>Опис</label><textarea id="f-ins${i}-body" rows="2"></textarea>
+          <label>→ Вплив на дизайн</label><textarea id="f-ins${i}-sol" rows="2"></textarea>
+        </div>`).join('')}
+      </div>
+
+      <!-- STRATEGY -->
+      <div id="p-strategy" class="panel">
+        <div class="panel-title">Strategy</div>
+        <div class="panel-desc">Чому саме такий напрямок — і які trade-offs ви зробили.</div>
+        <label>Заголовок</label>
+        <textarea id="f-str-h" rows="2"></textarea>
+        <label>Вступний параграф</label>
+        <textarea id="f-str-body"></textarea>
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Варіанти напрямку (3)</div>
+        ${[1,2,3].map(i=>`
+        <div class="repeat-block">
+          <div class="repeat-label">Варіант ${i}</div>
+          <div class="row3">
+            <div><label>Тег</label><input id="f-opt${i}-tag" placeholder="Option ${i}"></div>
+            <div><label>Назва</label><input id="f-opt${i}-title"></div>
+            <div><label>Обраний?</label>
+              <select id="f-opt${i}-chosen">
+                <option value="false">Ні</option>
+                <option value="true">✓ Так (Chosen)</option>
+              </select>
+            </div>
+          </div>
+          <label>Опис</label><textarea id="f-opt${i}-desc" rows="2"></textarea>
+        </div>`).join('')}
+        <label>Чому обрали цей варіант (tradeoff)</label>
+        <textarea id="f-str-tradeoff" rows="4"></textarea>
+      </div>
+
+      <!-- ITERATIONS -->
+      <div id="p-iterations" class="panel">
+        <div class="panel-title">Iterations</div>
+        <div class="panel-desc">Як дизайн еволюціонував — і що ми спочатку зробили неправильно.</div>
+        <label>Заголовок</label>
+        <textarea id="f-iter-h" rows="2"></textarea>
+        <label>Вступний параграф</label>
+        <textarea id="f-iter-body"></textarea>
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Раунди (3)</div>
+        ${[1,2,3].map(i=>`
+        <div class="repeat-block">
+          <div class="repeat-label">Раунд ${i}</div>
+          <div class="row2">
+            <div><label>Label</label><input id="f-rnd${i}-label" placeholder="Round ${i} · Low-fidelity"></div>
+            <div><label>Заголовок</label><input id="f-rnd${i}-title"></div>
+          </div>
+          <label>Що робили</label><textarea id="f-rnd${i}-body" rows="2"></textarea>
+          <label>Що знайшли / що змінили</label><textarea id="f-rnd${i}-finding" rows="2"></textarea>
+        </div>`).join('')}
+      </div>
+
+      <!-- SOLUTION -->
+      <div id="p-solution" class="panel">
+        <div class="panel-title">The Solution</div>
+        <div class="panel-desc">Фінальний дизайн — з поясненням рішень, не просто скріншоти.</div>
+        <label>Заголовок</label>
+        <textarea id="f-sol-h" rows="2"></textarea>
+        <label>Вступний параграф</label>
+        <textarea id="f-sol-body"></textarea>
+        <label>Примітка до скринів</label>
+        <input id="f-sol-screens-note" placeholder="Key screens — заміни заглушки на свої Figma exports">
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Дизайн-рішення (3)</div>
+        ${[1,2,3].map(i=>`
+        <div class="repeat-block">
+          <div class="repeat-label">Рішення ${i}</div>
+          <div class="row2">
+            <div><label>Тег</label><input id="f-dec${i}-tag" placeholder="Design Decision"></div>
+            <div><label>Заголовок</label><input id="f-dec${i}-title"></div>
+          </div>
+          <label>Пояснення</label><textarea id="f-dec${i}-body" rows="3"></textarea>
+        </div>`).join('')}
+      </div>
+
+      <!-- IMPACT -->
+      <div id="p-impact" class="panel">
+        <div class="panel-title">Impact</div>
+        <div class="panel-desc">Що відбулось після запуску — і що ти б зробила інакше.</div>
+        <label>Заголовок</label>
+        <textarea id="f-imp-h" rows="2"></textarea>
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Числа (3 клітинки)</div>
+        ${[1,2,3].map(i=>`
+        <div class="repeat-block">
+          <div class="repeat-label">Число ${i}</div>
+          <div class="row3">
+            <div><label>Prefix</label><input id="f-num${i}-pre" placeholder="+" style="width:60px;"></div>
+            <div><label>Число</label><input id="f-num${i}-target" type="number" placeholder="60"></div>
+            <div><label>Позначка</label><input id="f-num${i}-note" placeholder="виміряно через 60 днів"></div>
+          </div>
+          <label>Опис</label><input id="f-num${i}-label">
+        </div>`).join('')}
+        <label>NDA / примітка під числами</label>
+        <textarea id="f-imp-nda" rows="2"></textarea>
+        <hr class="divider">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Рефлексія (3)</div>
+        ${[1,2,3].map(i=>`
+        <div class="repeat-block">
+          <div class="repeat-label">Рефлексія ${i}</div>
+          <div class="row2">
+            <div><label>Емодзі</label><input id="f-ref${i}-icon" style="width:60px;" placeholder="💡"></div>
+            <div><label>Заголовок</label><input id="f-ref${i}-title"></div>
+          </div>
+          <label>Текст</label><textarea id="f-ref${i}-body" rows="3"></textarea>
+        </div>`).join('')}
+      </div>
+
+    </div><!-- end editor-main -->
+  </div><!-- end editor-layout -->
+</div><!-- end screen-editor -->
+
+<script>
+/* ════════════════════════════
+   STATE & HELPERS
+   ════════════════════════════ */
+let cfg = null;
+let editingSlug = null;
+let fileShas = {}; // {path: sha}
+
+function $(id){ return document.getElementById(id); }
+function val(id){ const el=$(id); return el ? el.value.trim() : ''; }
+function set(id,v){ const el=$(id); if(el) el.value = v||''; }
+
+function toast(msg, isErr=false){
+  const el=$('toast');
+  el.textContent = msg;
+  el.className = 'show' + (isErr?' err':'');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.className='', 2800);
+}
+
+function esc(s){
+  if(!s) return '';
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+function b64enc(str){
+  // UTF-8 safe base64
+  return btoa(unescape(encodeURIComponent(str)));
+}
+function b64dec(str){
+  return decodeURIComponent(escape(atob(str)));
+}
+
+/* ════════════════════════════
+   ROUTING
+   ════════════════════════════ */
+function showScreen(id){
+  ['screen-auth','screen-dash','screen-editor'].forEach(s=>{
+    $(s).classList.toggle('hidden', s!==id);
+  });
+}
+function showAuth(){ showScreen('screen-auth'); }
+function showDash(){ showScreen('screen-dash'); loadCases(); }
+function showEditor(){ showScreen('screen-editor'); }
+
+/* ════════════════════════════
+   AUTH
+   ════════════════════════════ */
+function saveAuth(){
+  const owner=val('cfg-owner'), repo=val('cfg-repo'),
+        branch=val('cfg-branch')||'main', pat=val('cfg-pat');
+  if(!owner||!repo||!pat){ toast('Заповни всі поля', true); return; }
+  cfg = {owner,repo,branch,pat};
+  localStorage.setItem('cms_cfg', JSON.stringify(cfg));
+  $('dash-repo-label').textContent = `${owner}/${repo}`;
+  showDash();
+}
+
+/* ════════════════════════════
+   GITHUB API
+   ════════════════════════════ */
+async function ghGet(path){
+  const r = await fetch(
+    `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`,
+    { headers:{ Authorization:`token ${cfg.pat}`, Accept:'application/vnd.github.v3+json' } }
+  );
+  if(!r.ok){ const t=await r.text(); throw new Error(`GitHub ${r.status}: ${t}`); }
+  return r.json();
+}
+
+async function ghPut(path, content, sha, message){
+  const body = {
+    message: message||`Portfolio CMS: update ${path}`,
+    content: b64enc(content),
+    branch: cfg.branch
+  };
+  if(sha) body.sha = sha;
+  const r = await fetch(
+    `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`,
+    {
+      method:'PUT',
+      headers:{ Authorization:`token ${cfg.pat}`, Accept:'application/vnd.github.v3+json', 'Content-Type':'application/json' },
+      body: JSON.stringify(body)
+    }
+  );
+  if(!r.ok){ const t=await r.text(); throw new Error(`GitHub ${r.status}: ${t}`); }
+  return r.json();
+}
+
+async function ghDelete(path, sha, message){
+  const r = await fetch(
+    `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`,
+    {
+      method:'DELETE',
+      headers:{ Authorization:`token ${cfg.pat}`, Accept:'application/vnd.github.v3+json', 'Content-Type':'application/json' },
+      body: JSON.stringify({ message: message||`Portfolio CMS: delete ${path}`, sha, branch: cfg.branch })
+    }
+  );
+  if(!r.ok){ const t=await r.text(); throw new Error(`GitHub ${r.status}`); }
+  return r.json();
+}
+
+/* ════════════════════════════
+   DASHBOARD — load cases
+   ════════════════════════════ */
+async function loadCases(){
+  const list = $('cases-list');
+  list.innerHTML = '<div class="loading"><div class="spin"></div> Завантажую з GitHub...</div>';
+  try {
+    let files = [];
+    try { files = await ghGet('content/cases'); } catch(e){}
+    const cases = Array.isArray(files) ? files.filter(f=>f.name.endsWith('.json')) : [];
+
+    const newCard = `<div class="new-card" onclick="newCase()">＋ Новий кейс</div>`;
+    if(!cases.length){
+      list.innerHTML = `<div class="cases-grid">${newCard}</div>`;
+      return;
+    }
+
+    const cards = await Promise.all(cases.map(async f=>{
+      try {
+        const data = await ghGet(f.path);
+        const d = JSON.parse(b64dec(data.content));
+        fileShas[f.path] = data.sha;
+        return `<div class="case-card">
+          <div class="case-card-tag">${esc(d.card_tag||d.overline||'—')}</div>
+          <div class="case-card-title">${esc(d.title||d.slug)}</div>
+          <div class="case-card-meta">${esc(d.timeline||'')}${d.timeline&&d.role?' · ':''}${esc(d.role||'')}</div>
+          <div class="case-card-btns">
+            <button class="btn btn-dark btn-sm" onclick="editCase('${esc(d.slug)}')">Редагувати</button>
+            <button class="btn btn-ghost btn-sm" onclick="window.open('${esc(d.slug)}-case-study.html','_blank')">Переглянути</button>
+            <button class="btn btn-red btn-sm" onclick="deleteCase('${esc(d.slug)}','${esc(f.path)}')">Видалити</button>
+          </div>
+        </div>`;
+      } catch(e){ return ''; }
+    }));
+
+    list.innerHTML = `<div class="cases-grid">${cards.join('')}${newCard}</div>`;
+  } catch(e){
+    list.innerHTML = `<p style="color:var(--red);padding:16px 0;">Помилка: ${esc(e.message)}</p>`;
+  }
+}
+
+/* ════════════════════════════
+   EDITOR — new / edit
+   ════════════════════════════ */
+function newCase(){
+  editingSlug = null;
+  fileShas = {};
+  clearForm();
+  $('editor-title').textContent = 'Новий кейс';
+  gotoPanel('p-meta');
+  showEditor();
+}
+
+async function editCase(slug){
+  editingSlug = slug;
+  $('editor-title').textContent = `Редагую: ${slug}`;
+  gotoPanel('p-meta');
+  showEditor();
+  const btn = $('btn-publish');
+  btn.disabled = true; btn.textContent = 'Завантажую...';
+  try {
+    const path = `content/cases/${slug}.json`;
+    const data = await ghGet(path);
+    fileShas[path] = data.sha;
+    const d = JSON.parse(b64dec(data.content));
+    populateForm(d);
+  } catch(e){
+    toast('Не вдалось завантажити: ' + e.message, true);
+  }
+  btn.disabled = false; btn.textContent = 'Опублікувати ↑';
+}
+
+/* ════════════════════════════
+   EDITOR — panel nav
+   ════════════════════════════ */
+function gotoPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  $(id).classList.add('active');
+  const idx = ['p-meta','p-problem','p-goals','p-research','p-strategy','p-iterations','p-solution','p-impact'].indexOf(id);
+  document.querySelectorAll('.nav-item')[idx].classList.add('active');
+  document.querySelector('.editor-main').scrollTop = 0;
+}
+
+/* ════════════════════════════
+   FORM HELPERS
+   ════════════════════════════ */
+function clearForm(){
+  document.querySelectorAll('.editor-main input, .editor-main textarea, .editor-main select')
+    .forEach(el=>{ el.value = el.tagName==='SELECT' ? 'false' : ''; });
+}
+
+function populateForm(d){
+  set('f-title', d.title);
+  set('f-line1', d.title_lines?.[0]);
+  set('f-line2', d.title_lines?.[1]);
+  set('f-line3', d.title_lines?.[2]);
+  set('f-overline', d.overline);
+  set('f-card-tag', d.card_tag);
+  set('f-slug', d.slug);
+  set('f-cover', d.cover_image);
+  set('f-role', d.role);
+  set('f-team', d.team);
+  set('f-timeline', d.timeline);
+  set('f-key-outcome', d.key_outcome);
+  set('f-outcome-detail', d.outcome_detail);
+  set('f-next-title', d.next_case_title);
+  set('f-next-href', d.next_case_href);
+
+  set('f-prob-h', d.problem_headline);
+  set('f-prob-p1', d.problem_p1);
+  set('f-prob-p2', d.problem_p2);
+  set('f-prob-q', d.problem_quote);
+  set('f-prob-qa', d.problem_quote_author);
+  set('f-prob-p3', d.problem_p3);
+  (d.problems||[]).forEach((p,i)=>{
+    set(`f-prob${i+1}-num`, p.num);
+    set(`f-prob${i+1}-title`, p.title);
+    set(`f-prob${i+1}-body`, p.body);
+    set(`f-prob${i+1}-sol`, p.solution);
+  });
+
+  set('f-goals-h', d.goals_headline);
+  set('f-goals-body', d.goals_body);
+  (d.kpis||[]).forEach((k,i)=>{
+    set(`f-kpi${i+1}-type`, k.type);
+    set(`f-kpi${i+1}-metric`, k.metric);
+    set(`f-kpi${i+1}-desc`, k.desc);
+  });
+  set('f-goals-note', d.goals_note);
+
+  set('f-res-h', d.research_headline);
+  set('f-res-body', d.research_body);
+  set('f-p-name', d.persona_name);
+  set('f-p-role', d.persona_role);
+  set('f-p-age', d.persona_age);
+  set('f-p-status', d.persona_status);
+  set('f-p-location', d.persona_location);
+  set('f-p-tech', d.persona_tech);
+  set('f-p-traits', d.persona_traits);
+  set('f-p-quote', d.persona_quote);
+  set('f-p-needs', d.persona_needs);
+  set('f-p-frustrations', d.persona_frustrations);
+  (d.insights||[]).forEach((ins,i)=>{
+    set(`f-ins${i+1}-num`, ins.num);
+    set(`f-ins${i+1}-title`, ins.title);
+    set(`f-ins${i+1}-body`, ins.body);
+    set(`f-ins${i+1}-sol`, ins.solution);
+  });
+
+  set('f-str-h', d.strategy_headline);
+  set('f-str-body', d.strategy_body);
+  (d.options||[]).forEach((o,i)=>{
+    set(`f-opt${i+1}-tag`, o.tag);
+    set(`f-opt${i+1}-title`, o.title);
+    set(`f-opt${i+1}-desc`, o.desc);
+    const el = $(`f-opt${i+1}-chosen`);
+    if(el) el.value = o.chosen ? 'true' : 'false';
+  });
+  set('f-str-tradeoff', d.strategy_tradeoff);
+
+  set('f-iter-h', d.iterations_headline);
+  set('f-iter-body', d.iterations_body);
+  (d.rounds||[]).forEach((r,i)=>{
+    set(`f-rnd${i+1}-label`, r.label);
+    set(`f-rnd${i+1}-title`, r.title);
+    set(`f-rnd${i+1}-body`, r.body);
+    set(`f-rnd${i+1}-finding`, r.finding);
+  });
+
+  set('f-sol-h', d.solution_headline);
+  set('f-sol-body', d.solution_body);
+  set('f-sol-screens-note', d.solution_screens_note);
+  (d.decisions||[]).forEach((dec,i)=>{
+    set(`f-dec${i+1}-tag`, dec.tag);
+    set(`f-dec${i+1}-title`, dec.title);
+    set(`f-dec${i+1}-body`, dec.body);
+  });
+
+  set('f-imp-h', d.impact_headline);
+  (d.impact_numbers||[]).forEach((n,i)=>{
+    set(`f-num${i+1}-pre`, n.prefix);
+    set(`f-num${i+1}-target`, n.target);
+    set(`f-num${i+1}-label`, n.label);
+    set(`f-num${i+1}-note`, n.note);
+  });
+  set('f-imp-nda', d.impact_nda_note);
+  (d.reflections||[]).forEach((r,i)=>{
+    set(`f-ref${i+1}-icon`, r.icon);
+    set(`f-ref${i+1}-title`, r.title);
+    set(`f-ref${i+1}-body`, r.body);
+  });
+}
+
+function collectForm(){
+  const arr = (prefix, keys, n) =>
+    Array.from({length:n}, (_,i)=>Object.fromEntries(keys.map(k=>[k, val(`${prefix}${i+1}-${k}`)])));
+
+  return {
+    slug: val('f-slug'),
+    title: val('f-title'),
+    title_lines: [val('f-line1'), val('f-line2'), val('f-line3')].filter(Boolean),
+    overline: val('f-overline'),
+    card_tag: val('f-card-tag'),
+    cover_image: val('f-cover'),
+    role: val('f-role'),
+    team: val('f-team'),
+    timeline: val('f-timeline'),
+    key_outcome: val('f-key-outcome'),
+    outcome_detail: val('f-outcome-detail'),
+    next_case_title: val('f-next-title'),
+    next_case_href: val('f-next-href'),
+
+    problem_headline: val('f-prob-h'),
+    problem_p1: val('f-prob-p1'),
+    problem_p2: val('f-prob-p2'),
+    problem_quote: val('f-prob-q'),
+    problem_quote_author: val('f-prob-qa'),
+    problem_p3: val('f-prob-p3'),
+    problems: Array.from({length:3},(_,i)=>({
+      num: val(`f-prob${i+1}-num`), title: val(`f-prob${i+1}-title`),
+      body: val(`f-prob${i+1}-body`), solution: val(`f-prob${i+1}-sol`)
+    })),
+
+    goals_headline: val('f-goals-h'),
+    goals_body: val('f-goals-body'),
+    kpis: Array.from({length:3},(_,i)=>({ type:val(`f-kpi${i+1}-type`), metric:val(`f-kpi${i+1}-metric`), desc:val(`f-kpi${i+1}-desc`) })),
+    goals_note: val('f-goals-note'),
+
+    research_headline: val('f-res-h'),
+    research_body: val('f-res-body'),
+    persona_name: val('f-p-name'), persona_role: val('f-p-role'),
+    persona_age: val('f-p-age'), persona_status: val('f-p-status'),
+    persona_location: val('f-p-location'), persona_tech: val('f-p-tech'),
+    persona_traits: val('f-p-traits'), persona_quote: val('f-p-quote'),
+    persona_needs: val('f-p-needs'), persona_frustrations: val('f-p-frustrations'),
+    insights: Array.from({length:4},(_,i)=>({ num:val(`f-ins${i+1}-num`), title:val(`f-ins${i+1}-title`), body:val(`f-ins${i+1}-body`), solution:val(`f-ins${i+1}-sol`) })),
+
+    strategy_headline: val('f-str-h'),
+    strategy_body: val('f-str-body'),
+    options: Array.from({length:3},(_,i)=>({ tag:val(`f-opt${i+1}-tag`), title:val(`f-opt${i+1}-title`), desc:val(`f-opt${i+1}-desc`), chosen: $(`f-opt${i+1}-chosen`)?.value==='true' })),
+    strategy_tradeoff: val('f-str-tradeoff'),
+
+    iterations_headline: val('f-iter-h'),
+    iterations_body: val('f-iter-body'),
+    rounds: Array.from({length:3},(_,i)=>({ label:val(`f-rnd${i+1}-label`), title:val(`f-rnd${i+1}-title`), body:val(`f-rnd${i+1}-body`), finding:val(`f-rnd${i+1}-finding`) })),
+
+    solution_headline: val('f-sol-h'),
+    solution_body: val('f-sol-body'),
+    solution_screens_note: val('f-sol-screens-note'),
+    decisions: Array.from({length:3},(_,i)=>({ tag:val(`f-dec${i+1}-tag`), title:val(`f-dec${i+1}-title`), body:val(`f-dec${i+1}-body`) })),
+
+    impact_headline: val('f-imp-h'),
+    impact_numbers: Array.from({length:3},(_,i)=>({ prefix:val(`f-num${i+1}-pre`), target:+val(`f-num${i+1}-target`)||0, label:val(`f-num${i+1}-label`), note:val(`f-num${i+1}-note`) })),
+    impact_nda_note: val('f-imp-nda'),
+    reflections: Array.from({length:3},(_,i)=>({ icon:val(`f-ref${i+1}-icon`), title:val(`f-ref${i+1}-title`), body:val(`f-ref${i+1}-body`) })),
+  };
+}
+
+/* ════════════════════════════
+   PREVIEW
+   ════════════════════════════ */
+function previewCase(){
+  const d = collectForm();
+  if(!d.slug){ toast('Спочатку вкажи slug', true); return; }
+  const html = generateHTML(d);
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank');
+}
+
+/* ════════════════════════════
+   PUBLISH
+   ════════════════════════════ */
+async function publishCase(){
+  const d = collectForm();
+  if(!d.slug){ toast('Вкажи slug перед публікацією', true); gotoPanel('p-meta'); return; }
+  if(!d.title){ toast('Вкажи назву кейсу', true); gotoPanel('p-meta'); return; }
+
+  const btn = $('btn-publish');
+  btn.disabled = true; btn.textContent = 'Публікую...';
+
+  try {
+    const jsonPath = `content/cases/${d.slug}.json`;
+    const htmlPath = `${d.slug}-case-study.html`;
+
+    // get current SHAs
+    let jsonSha, htmlSha;
+    try { const f = await ghGet(jsonPath); jsonSha = f.sha; } catch(e){}
+    try { const f = await ghGet(htmlPath); htmlSha = f.sha; } catch(e){}
+
+    const jsonContent = JSON.stringify(d, null, 2);
+    const htmlContent = generateHTML(d);
+
+    await ghPut(jsonPath, jsonContent, jsonSha, `cms: update case ${d.slug}`);
+    await ghPut(htmlPath, htmlContent, htmlSha, `cms: regenerate ${d.slug}-case-study.html`);
+
+    editingSlug = d.slug;
+    toast('✓ Опубліковано! Netlify задеплоїть за ~30 сек');
+    $('editor-title').textContent = `Редагую: ${d.slug}`;
+  } catch(e){
+    toast('Помилка: ' + e.message, true);
+  }
+
+  btn.disabled = false; btn.textContent = 'Опублікувати ↑';
+}
+
+/* ════════════════════════════
+   DELETE
+   ════════════════════════════ */
+async function deleteCase(slug, jsonPath){
+  if(!confirm(`Видалити кейс "${slug}"? Це незворотньо.`)) return;
+  try {
+    const jf = await ghGet(jsonPath);
+    await ghDelete(jsonPath, jf.sha, `cms: delete case ${slug}`);
+    try {
+      const hf = await ghGet(`${slug}-case-study.html`);
+      await ghDelete(`${slug}-case-study.html`, hf.sha, `cms: delete ${slug}-case-study.html`);
+    } catch(e){}
+    toast('Видалено');
+    loadCases();
+  } catch(e){
+    toast('Помилка: ' + e.message, true);
+  }
+}
+
+/* ════════════════════════════
+   HTML TEMPLATE GENERATOR
+   ════════════════════════════ */
+function generateHTML(d){
+  const e = esc;
+
+  const heroLines = (d.title_lines||[d.title||'']).map(w=>`      <span class="ln"><span>${e(w)}</span></span>`).join('\n');
+
+  const coverHTML = d.cover_image
+    ? `<img src="${e(d.cover_image)}" alt="${e(d.title)}">`
+    : `<div class="cs-cover-ph">Замін на скріншот / mockup проекту</div>`;
+
+  const problems = (d.problems||[]).map(p=>`
+        <div class="insight-item">
+          <span class="insight-num">${e(p.num)}</span>
+          <div class="insight-text">
+            <strong>${e(p.title)}</strong> — ${e(p.body)}
+            <div class="insight-so">Solution direction: ${e(p.solution)}</div>
+          </div>
+        </div>`).join('');
+
+  const kpis = (d.kpis||[]).map(k=>`
+          <div class="kpi-cell">
+            <div class="kpi-type">${e(k.type)}</div>
+            <div class="kpi-metric">${e(k.metric)}</div>
+            <div class="kpi-desc">${e(k.desc)}</div>
+          </div>`).join('');
+
+  const insights = (d.insights||[]).map(ins=>`
+          <div class="insight-item">
+            <span class="insight-num">${e(ins.num)}</span>
+            <div class="insight-text">
+              <strong>${e(ins.title)}</strong>
+              ${e(ins.body)}
+              <div class="insight-so">${e(ins.solution)}</div>
+            </div>
+          </div>`).join('');
+
+  const persona = `
+      <div style="background:#0C0C0C;border-radius:10px;padding:32px 40px;color:#fff;margin:24px 0;" class="rv d1">
+        <div style="font-family:'Syne',sans-serif;font-size:clamp(18px,2vw,26px);font-weight:700;margin-bottom:4px;">${e(d.persona_name)}</div>
+        <div style="color:#3DC283;font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:20px;">${e(d.persona_role)}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div>
+            <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:5px;">Age: <strong style="color:#fff;">${e(d.persona_age)}</strong></div>
+            <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:5px;">Status: <strong style="color:#fff;">${e(d.persona_status)}</strong></div>
+            <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:5px;">Location: <strong style="color:#fff;">${e(d.persona_location)}</strong></div>
+            <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:16px;">Tech literacy: <strong style="color:#fff;">${e(d.persona_tech)}</strong></div>
+            <blockquote style="border-left:3px solid #3DC283;padding-left:14px;font-style:italic;color:rgba(255,255,255,.7);font-size:14px;">"${e(d.persona_quote)}"</blockquote>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:14px 16px;">
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#3DC283;margin-bottom:6px;">Needs</div>
+              <p style="font-size:13px;color:rgba(255,255,255,.75);margin:0;line-height:1.6;">${e(d.persona_needs)}</p>
+            </div>
+            <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:14px 16px;">
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#3DC283;margin-bottom:6px;">Frustrations</div>
+              <p style="font-size:13px;color:rgba(255,255,255,.75);margin:0;line-height:1.6;">${e(d.persona_frustrations)}</p>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+  const options = (d.options||[]).map(o=>`
+          <div class="option-card${o.chosen?' chosen':''}">
+            ${o.chosen?'<span class="chosen-badge">✓ Chosen</span>':''}
+            <div class="option-tag">${e(o.tag)}</div>
+            <div class="option-title">${e(o.title)}</div>
+            <div class="option-desc">${e(o.desc)}</div>
+          </div>`).join('');
+
+  const chosenOption = (d.options||[]).find(o=>o.chosen);
+
+  const rounds = (d.rounds||[]).map((r,i)=>`
+          <div class="iter-step rv${i?' d'+i:''}">
+            <div>
+              <div class="iter-step-label">${e(r.label)}</div>
+              <div class="iter-step-title">${e(r.title)}</div>
+              <p>${e(r.body)}</p>
+              <div class="iter-change">${e(r.finding)}</div>
+            </div>
+            <div class="iter-img">Замін на скріншот</div>
+          </div>`).join('');
+
+  const decisions = (d.decisions||[]).map((dec,i)=>`
+          <div class="decision-box rv d${i+2}">
+            <span class="decision-tag">${e(dec.tag)}</span>
+            <h4>${e(dec.title)}</h4>
+            <p>${e(dec.body)}</p>
+          </div>`).join('');
+
+  const impactNums = (d.impact_numbers||[]).map(n=>`
+          <div class="impact-cell">
+            <div class="impact-n" data-target="${n.target||0}" data-prefix="${e(n.prefix||'')}">0</div>
+            <div class="impact-l">${e(n.label)}</div>
+            <div class="impact-note">${e(n.note)}</div>
+          </div>`).join('');
+
+  const reflections = (d.reflections||[]).map(r=>`
+          <div class="reflection-item">
+            <span class="reflection-icon">${r.icon||'💡'}</span>
+            <div><h4>${e(r.title)}</h4><p>${e(r.body)}</p></div>
+          </div>`).join('');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${e(d.title)} · Kateryna</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">K.</a>
+    <a href="index.html" class="nav-back">All Work</a>
+  </nav>
+
+  <header class="cs-hero">
+    <span class="cs-overline">${e(d.overline)}</span>
+    <h1 class="cs-title">
+${heroLines}
+    </h1>
+    <div class="brief-card rv">
+      <div class="brief-cell">
+        <div class="brief-label">My Role</div>
+        <div class="brief-value">${e(d.role)}</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Team</div>
+        <div class="brief-value">${e(d.team).replace(/\\n/g,'<br>')}</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Timeline</div>
+        <div class="brief-value">${e(d.timeline)}</div>
+      </div>
+      <div class="brief-cell">
+        <div class="brief-label">Key Outcome</div>
+        <div class="brief-value">${e(d.key_outcome)}</div>
+        <div class="brief-outcome">${e(d.outcome_detail)}</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="cs-cover">${coverHTML}</div>
+
+  <div class="cs-body">
+
+    <div class="cs-section">
+      <div class="cs-label rv"><span class="cs-label-tag">The Problem</span><div class="cs-label-num">01</div></div>
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">${e(d.problem_headline)}</h2>
+        <p class="cs-p rv d1">${e(d.problem_p1)}</p>
+        <p class="cs-p rv d2">${e(d.problem_p2)}</p>
+        <blockquote class="cs-pullquote rv d3">
+          &ldquo;${e(d.problem_quote)}&rdquo;
+          <br><span style="font-size:13px;font-weight:400;color:var(--muted);margin-top:8px;display:block;">— ${e(d.problem_quote_author)}</span>
+        </blockquote>
+        <p class="cs-p rv">${e(d.problem_p3)}</p>
+        <div class="insight-list rv d1" style="margin-top:24px;">${problems}</div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-label rv"><span class="cs-label-tag">Goals &amp; KPIs</span><div class="cs-label-num">02</div></div>
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">${e(d.goals_headline)}</h2>
+        <p class="cs-p rv d1">${e(d.goals_body)}</p>
+        <div class="kpi-grid rv d1">${kpis}</div>
+        <p class="cs-p rv d2" style="margin-top:24px;">${e(d.goals_note)}</p>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-label rv"><span class="cs-label-tag">Research &amp; Insights</span><div class="cs-label-num">03</div></div>
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">${e(d.research_headline)}</h2>
+        <p class="cs-p rv d1">${e(d.research_body)}</p>
+        ${persona}
+        <div class="insight-list rv d2">${insights}</div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-label rv"><span class="cs-label-tag">Strategy</span><div class="cs-label-num">04</div></div>
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">${e(d.strategy_headline)}</h2>
+        <p class="cs-p rv d1">${e(d.strategy_body)}</p>
+        <div class="option-grid rv d2">${options}</div>
+        <div class="tradeoff rv d3"><strong>Why ${e(chosenOption?.tag||'this option')}</strong> — ${e(d.strategy_tradeoff)}</div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-label rv"><span class="cs-label-tag">Iterations</span><div class="cs-label-num">05</div></div>
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">${e(d.iterations_headline)}</h2>
+        <p class="cs-p rv d1">${e(d.iterations_body)}</p>
+        <div class="iter-list">${rounds}</div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-label rv"><span class="cs-label-tag">The Solution</span><div class="cs-label-num">06</div></div>
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">${e(d.solution_headline)}</h2>
+        <p class="cs-p rv d1">${e(d.solution_body)}</p>
+        <p class="screen-note rv">${e(d.solution_screens_note||'Key screens')}</p>
+        <div class="solution-screens rv d1">
+          <div class="screen"><div class="screen-ph">Home Screen</div></div>
+          <div class="screen"><div class="screen-ph">User Profile</div></div>
+          <div class="screen full-width"><div class="screen-ph">Search with filters · Full-width</div></div>
+          <div class="screen"><div class="screen-ph">Events Screen</div></div>
+          <div class="screen"><div class="screen-ph">Onboarding</div></div>
+        </div>
+        ${decisions}
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-label rv"><span class="cs-label-tag">Impact</span><div class="cs-label-num">07</div></div>
+      <div class="cs-content">
+        <h2 class="cs-h2 rv">${e(d.impact_headline)}</h2>
+        <div class="impact-grid rv d1">${impactNums}</div>
+        <p class="cs-p rv d2" style="margin-top:8px;font-size:13px;color:var(--muted);">${e(d.impact_nda_note)}</p>
+        <div class="reflection-list rv d3">${reflections}</div>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="${e(d.next_case_href||'index.html')}" class="next-case rv">
+    <div class="next-label">Next Case Study</div>
+    <div class="next-title">${e(d.next_case_title||'Back to Work').replace(/\n/g,'<br>')}</div>
+    <div class="next-arrow">&#8599;</div>
+  </a>
+
+  <script>
+    const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+    let rx=0,ry=0,mx=0,my=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+    (function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+    document.querySelectorAll('a,.option-card').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('cur-hover'));el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-hover'));});
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('stuck',window.scrollY>60));
+    const ro=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');}),{threshold:.1});
+    document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+    const co=new IntersectionObserver(en=>en.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.target,pre=el.dataset.prefix??'';let cur=0;const step=end/(1400/16);const t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t);}el.textContent=pre+Math.floor(cur);},16);co.unobserve(el);}),{threshold:.5});
+    document.querySelectorAll('.impact-n').forEach(el=>co.observe(el));
+  <\/script>
+</body>
+</html>`;
+}
+
+/* ════════════════════════════
+   INIT
+   ════════════════════════════ */
+(function init(){
+  const saved = localStorage.getItem('cms_cfg');
+  if(saved){
+    try {
+      cfg = JSON.parse(saved);
+      $('dash-repo-label').textContent = `${cfg.owner}/${cfg.repo}`;
+      showDash();
+    } catch(e){ showAuth(); }
+  } else {
+    showAuth();
+  }
+})();
+</script>
+</body>
+</html>
